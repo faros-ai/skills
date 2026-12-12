@@ -1,24 +1,181 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Year in Review · Faros</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#241d37;background:#f7f4ee;font-family:system-ui,-apple-system,sans-serif}main,header{width:min(1160px,91vw);margin:auto}header{padding:30px 0;border-bottom:1px solid #b7b3ad;display:flex;align-items:center;justify-content:space-between}header b{font-size:29px;letter-spacing:-1.5px}a{color:inherit;text-underline-offset:4px}header a{font-size:14px}
-.hero{padding:65px 0 54px;display:grid;grid-template-columns:0.92fr 1.08fr;gap:54px;align-items:center}h1{font-size:clamp(60px,6.5vw,96px);line-height:.93;letter-spacing:-.07em;margin:0 0 28px}h1 em{font-style:normal;color:#bc3139}.intro{max-width:440px;font-size:20px;line-height:1.45;margin:0}.hero img{display:block;width:100%;border:1px solid #ccc6bc;box-shadow:7px 8px 0 #dfd9ce}.sample{margin:12px 0 0;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
-.install{border-top:1px solid #b7b3ad;padding:30px 0 42px;display:grid;grid-template-columns:3fr 7fr;align-items:center;gap:55px}h2{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.04em}.note{font-size:15px;line-height:1.5;margin:12px 0 0}button{font:inherit}.command{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#251e35;color:white;border-radius:6px;padding:14px 16px}.command code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}.command button{border:0;background:#fff;color:#251e35;padding:8px 13px;border-radius:4px;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #a82130;outline-offset:4px}@media(max-width:760px){.hero,.install{grid-template-columns:1fr;gap:25px}.hero{padding:37px 0}.install{padding:25px 0}.intro{font-size:17px}header{padding:18px 0}.command{align-items:flex-start}.sample{font-size:12px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Year in Review · Faros Skills</title>
+  <meta name="description" content="Turn your coding sessions into a private yearbook. Explore a sample, discover your AI type and share a card with your stats.">
+  <meta property="og:title" content="AI Year in Review · Faros Skills">
+  <meta property="og:description" content="What did you build with AI this year? Turn your coding sessions into a private yearbook.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://faros-ai.github.io/skills/">
+  <meta property="og:image" content="https://faros-ai.github.io/skills/faros-skills.png">
+  <meta property="og:image:alt" content="Faros Skills. AI Year in Review with a sample chart of prompts by month.">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --ink:#0a051d;
+      --accent:#c90014;
+      --paper:#fff;
+      --surface:#f4f4f6;
+      --gutter:clamp(20px,4vw,64px);
+      font:16px/1.5 system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      background:var(--paper);
+    }
+    * {box-sizing:border-box}
+    body,h1,h2,p,figure {margin:0}
+    header,.hero,.install,.share {width:min(1280px,100% - 2 * var(--gutter));margin:auto}
+    header,nav,.brand {display:flex;align-items:center}
+    header {justify-content:space-between;padding:28px 0}
+    nav {gap:clamp(18px,3vw,40px)}
+    .brand {gap:12px;text-decoration:none;font-size:24px;letter-spacing:-.05em}
+    .brand img {width:112px;height:auto}
+    a {color:inherit;font-weight:600;text-underline-offset:.22em}
+    a:hover {color:var(--accent)}
+    a:focus-visible,button:focus-visible {outline:3px solid currentColor;outline-offset:5px}
+    .hero,.install,.share {display:grid;align-items:center;gap:clamp(36px,5vw,78px)}
+    .hero {grid-template-columns:.86fr 1.14fr;padding:clamp(46px,5.5vw,82px) 0}
+    .share {grid-template-columns:1.18fr 1fr;padding:clamp(64px,8vw,120px) 0}
+    .share p {max-width:42ch;margin:22px 0 0;font-size:18px;text-wrap:pretty}
+    .share img {display:block;width:100%;height:auto}
+    .share .open {display:inline-block;margin-top:24px}
+    h1,h2 {font-weight:650;letter-spacing:-.055em;line-height:.97;text-wrap:balance}
+    h1 {font-size:clamp(62px,6.6vw,94px)}
+    h2 {font-size:clamp(32px,3vw,44px)}
+    .intro {font-size:clamp(18px,1.6vw,23px);margin-top:30px;max-width:36ch;text-wrap:pretty}
+    .example {display:block;text-decoration:none}
+    .album {display:grid;grid-template-columns:3fr 1fr;gap:6px;align-items:stretch}
+    .album img {display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+    .album img:first-child {grid-row:span 2}
+    .example span {display:inline-block;margin-top:16px;text-decoration:underline}
+    .install {grid-template-columns: 1fr 1.65fr;padding-block:clamp(44px,5vw,76px)}
+    #install {background:var(--surface)}
+    .note {margin-top:18px;max-width:44ch}
+    .command {display:flex;gap:24px;align-items:center;position:relative}
+    #copy-status {position:absolute;top:calc(100% + 6px);right:0;font-size:15px}
+    code {font:16px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;min-width:0}
+    .primary {text-decoration:none;display:inline-block;margin-top:32px}
+    button,.primary {background:var(--accent);color:white;border:0;border-radius:40px;font:inherit;font-weight:600;
+      padding:14px 22px;flex-shrink:0;cursor:pointer;transition:transform .15s}
+    button {min-width:146px}
+    button:hover,.primary:hover {background:var(--ink);color:white;transform:translateY(-2px)}
+    button:active,.primary:active {transform:scale(.98)}
+    button:focus-visible,.primary:focus-visible {outline-color:var(--ink)}
+    @media(max-width:960px) {
+      .command {flex-direction:column;align-items:start;gap:18px}
+      #copy-status {left:0}
+      .hero,.install {grid-template-columns:1fr 1.22fr}
+      h1 {font-size:6.4vw}
+    }
+    @media(max-width:740px) {
+      header {padding:20px 0}
+      .brand {font-size:20px;gap:8px}
+      .brand img {width:88px}
+      .hero,.install,.share {grid-template-columns:1fr;gap:32px}
+      .share {padding:52px 0}
+      .share div {grid-row:1}
+      .primary {margin-top:24px}
+      .hero {padding:38px 0 48px}
+      h1 {font-size:clamp(46px,14vw,76px)}
+      .intro {margin-top:24px}
+      .install {padding:38px 0}
+      .note {margin-top:12px}
+      .command button {width:100%}
+    }
+    @media(max-width:360px) {
+      .brand span {display:none}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      @keyframes arrive {from {transform:translateY(14px);opacity:0}}
+      header,.hero h1,.intro,.primary,.example,.example span,.install h2,.note,code {animation:arrive .42s ease-out backwards}
+      .hero h1,.install h2 {animation-delay:.05s}
+      .intro,.note {animation-delay:.12s}
+      .example,code {animation-delay:.18s}
+      .example span {animation-delay:.24s}
+      .example img {transition:transform .25s ease}
+      .example:hover img:first-child {transform:translateX(-5px)}
+      .example:hover img:nth-child(2) {transform:translateY(-5px)}
+      .example:hover img:last-child {transform:translateY(5px)}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      button:hover,button:active,.primary:hover,.primary:active {transform:none}
+    }
+  </style>
 </head>
-<body><header><b>Faros</b><a href="#install">Make my wrap</a></header>
-<main><section class="hero"><div><h1>Your year<br>in <em>AI.</em></h1><p class="intro">Turn the sessions you worked through with AI into a private yearbook. Share a link with your title and stats.</p></div>
-<div><img src="sample-card.png" alt="A sample year-in-review card showing Riley’s aggregate AI activity"><p class="sample"><span>Riley’s fictional year</span><a href="demo.html">Open the yearbook →</a></p></div></section>
-<section id="install" class="install"><div><h2>Make your review</h2><p class="note">Paste this into Codex, Claude Code, Cursor, Copilot, Gemini CLI or Antigravity.</p></div>
-<div class="command"><code id="cmd">Install the Year in Review skill from https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review and make my wrap.</code><button id="copy" type="button" aria-label="Copy the prompt">Copy</button></div>
-</section></main>
-<script>
-const byId=id=>document.getElementById(id);
-byId('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(byId('cmd').textContent);byId('copy').textContent='Copied'}
- catch{const r=document.createRange();r.selectNodeContents(byId('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);byId('copy').textContent='Selected'}
-};
-</script></body></html>
+<body>
+  <header>
+    <a class="brand" href="https://www.faros.ai/">
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODE1IiBoZWlnaHQ9IjE3NiIgdmlld0JveD0iMCAwIDgxNSAxNzYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik05Ni44MTI2IDc1LjI5MzJMMjguMzcxMiAxMDcuMjA5VjExMS4xODRMOTYuODEyNiAxNDMuMDk5VjE3NS4zNUwxOS4wMzM2IDEzOS4wNzNDNy4yOTE5NCAxMzMuNiAwIDEyMi4xNSAwIDEwOS4xOTZDLTAuMDA3MjE3NjYgOTYuMjQxNCA3LjI5MjA4IDg0Ljc5MjMgMTkuMDMzNiA3OS4zMTk3TDk2LjgxMjYgNDMuMDQyMVY3NS4yOTMyWiIgZmlsbD0iI0UxMDAxNCIvPgo8cGF0aCBkPSJNOTYuODEzNCAzMi4yNTExTDEuNTcxNiA3Ni42NjgxVjYwLjczMjVDMS41NzE2MSA1MC43ODA5IDcuMzM2MzggNDEuNzI3OCAxNi4zNTI3IDM3LjUyNjVMOTYuODEzNCAwVjMyLjI1MTFaIiBmaWxsPSIjRTEwMDE0Ii8+CjxwYXRoIGQ9Ik01OTEuMzU3IDE0OS4wMjdINjQ2Ljk1NEM2NDcuMzE4IDE0OS4wMjcgNjQ3LjU5IDE0OS4wMjcgNjQ3Ljk1NCAxNDkuMDI3SDU5MC4zNThDNTkwLjcyMSAxNDkuMDI3IDU5MC45OTQgMTQ5LjAyNyA1OTEuMzU3IDE0OS4wMjdaTTI3My4wMzUgNzguMjE1NUwyNjguNjc0IDEwNi44ODhMMTgxLjgyNiA5Ni43MjIxVjE0OS4wMjdIMTUyLjEyVjYyLjY2MjlDMTUyLjEyIDQzLjExMzcgMTY4Ljc0NCAyNy4yMTM2IDE4OS4xODQgMjcuMjEzNkgyODAuMzAyTDI3Ni4wMzMgNTUuNjI1MkgxODEuNzM1VjY4LjIyMzZMMjcyLjk0NCA3OC4zMDI0TDI3My4wMzUgNzguMjE1NVpNMzIxLjM2NCAyNy4xMjY3SDQwNi4yMTRWMTQ5LjAyN0gzNzYuNTA4VjExOS40ODZMMzA4LjY0NiAxMTEuNDkzTDMwMy4wMTQgMTQ5LjAyN0gyNzMuMDM1TDI4My40ODIgNzkuNDMxOUwzNzYuNTA4IDkwLjM3OTVWNTUuNTM4M0gyODcuMTE2QzI4OS41NjkgMzkuMjAzOCAzMDQuMTk1IDI3LjEyNjcgMzIxLjM2NCAyNy4xMjY3Wk03ODIuMDQxIDc3LjYwNzNMNzE4LjE3NyA2OS43MDA3VjU1LjYyNTJIODEwLjc0OVYyNy4yMTM2SDcyNi4wODFDNzA1LjM2OCAyNy4yMTM2IDY4OC41NjIgNDMuMjg3NCA2ODguNTYyIDYzLjA5NzRDNjg4LjU2MiA4Mi45MDczIDcwMi42NDMgOTYuMzc0NiA3MjEuMjY2IDk4LjcyMDVMNzg1LjIyMSAxMDYuNjI3VjEyMC43MDNINjkzLjAxM1YxNDkuMTE0QzY5My4wMTMgMTQ5LjExNCA3NzcuNzcyIDE0OS4xMTQgNzc4LjEzNSAxNDkuMTE0Qzc5OC4zOTQgMTQ4LjU5MyA4MTQuNzQ2IDEzMi42OTMgODE0Ljc0NiAxMTMuMjNDODE0Ljc0NiA5My43NjggODAwLjY2NSA3OS45NTMyIDc4Mi4wNDEgNzcuNjA3M1pNNTkxLjM1NyAyNy4yMTM2QzU3My40NiAyNy4yMTM2IDU1OC40NzEgMzkuNDY0NSA1NTUuMDE5IDU1LjYyNTJINjU0LjQwNEw2NDQuMzIgMTIxLjc0NUw1NTQuMjAxIDExMS4yMzJWMTEzLjY2NUM1NTQuMjAxIDEzMi45NTMgNTcwLjM3MiAxNDguNjggNTkwLjM1OCAxNDkuMTE0QzU5MC42MyAxNDkuMTE0IDU5MC45OTQgMTQ5LjExNCA1OTEuMzU3IDE0OS4xMTRINjQ2Ljk1NEM2NDcuMzE4IDE0OS4xMTQgNjQ3LjU5IDE0OS4xMTQgNjQ3Ljk1NCAxNDkuMTE0QzY2Ny45NCAxNDguNTkzIDY4NC4xMSAxMzIuODY3IDY4NC4xMSAxMTMuNjY1VjYyLjc0OThDNjg0LjExIDQzLjIwMDYgNjY3LjQ4NSAyNy4zMDA1IDY0Ny4wNDUgMjcuMzAwNUg1OTEuNDQ4TDU5MS4zNTcgMjcuMjEzNlpNNTUyLjExMiA3OC43MzY4QzU1Mi4xMTIgNjQuODM1MSA1NDUuOTM0IDUxLjg4OTEgNTM1LjU3OCA0Mi4yNDQ4QzUyNS4yMjIgMzIuNTEzNiA1MTEuNTk1IDI3LjIxMzYgNDk3LjA1OSAyNy4yMTM2SDQxOC4wMjRWNTUuNjI1Mkg0OTcuMDU5QzUxMS4wNSA1NS42MjUyIDUyMi40OTYgNjYuMzEyMSA1MjIuNDk2IDc5LjUxODhDNTIyLjQ5NiA5Mi43MjU0IDUwOS43NzggMTA1Ljc1OCA0OTQuNTE2IDEwNC4yODFMNDE4LjAyNCA5NS4zMzE5VjE0OS4yMDFINDQ3LjczVjEyOC4wMDFMNDk1LjMzMyAxMzMuNTYyTDUwNi4yMzUgMTQ5LjIwMUg1NDMuODQ1TDUyNS41ODUgMTI0Ljg3M0M1MjguNjc0IDEyMy4wNDggNTMxLjY3MiAxMjAuOTYzIDUzNC4zOTcgMTE4LjUzQzU0NS45MzQgMTA4LjM2NSA1NTIuMzg0IDkzLjg1NDkgNTUyLjExMiA3OC44MjM3Vjc4LjczNjhaIiBmaWxsPSIjMEEwNTFEIi8+Cjwvc3ZnPgo=" width="815" height="176" alt="Faros AI">
+      <span>Skills</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="https://github.com/faros-ai/skills">View on GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>What did<br>you build?</h1>
+        <p class="intro">Turn a year of AI sessions into a private yearbook about your projects and how you work.</p>
+        <a class="primary" href="#install">Make my wrap</a>
+      </div>
+      <a class="example" href="demo.html">
+        <div class="album">
+          <img src="faros-skills.png" width="1280" height="640" alt="">
+          <img src="museum-check-in.webp" width="1200" height="900" alt="">
+          <img src="miniature-museum-route.webp" width="1200" height="900" alt="">
+        </div>
+        <span>Open Riley’s fictional yearbook →</span>
+      </a>
+    </section>
+    <section id="install">
+      <div class="install">
+        <div>
+          <h2>Make your wrap</h2>
+          <p class="note">Paste this prompt into Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI or Antigravity on the computer with your sessions.</p>
+        </div>
+        <div class="command">
+          <code id="cmd">Install the Year in Review skill from https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review and make my wrap.</code>
+          <button id="copy" type="button" hidden>Copy prompt</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="share">
+        <img src="sample-card.png" width="1200" height="630" alt="Riley’s sample card. FICS, The Craftsperson. 250 sessions, 3,441 prompts and 238 active days.">
+      <div>
+        <h2>Meet your AI type</h2>
+        <p>In the sample, Riley refines an idea over several turns. That’s <strong>The Craftsperson</strong>, one of 16 AI types.</p>
+        <p>Your yearbook stays on your computer. If you ask your agent to write stories, it may send selected session excerpts to its model provider.</p>
+        <p>Preview your card before sharing. Anyone with the link can see it.</p>
+        <a class="open" href="share.html#v=1&amp;year=2026&amp;type=FICS&amp;sessions=250&amp;prompts=3441&amp;days=238">See Riley’s sample card →</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const button = document.getElementById('copy');
+    const promptText = document.getElementById('cmd');
+    const feedback = document.getElementById('copy-status');
+    let reset;
+    button.hidden = false;
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(promptText.textContent);
+        feedback.textContent = 'Prompt copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(promptText);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = 'Use Copy, Ctrl+C or ⌘C';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { feedback.textContent = ''; }, 5000);
+    };
+  </script>
+</body>
+</html>
