@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Year in Review · Faros</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#241d37;background:#f7f4ee;font-family:system-ui,-apple-system,sans-serif}main,header{width:min(1160px,91vw);margin:auto}header{padding:30px 0;border-bottom:1px solid #b7b3ad;display:flex;align-items:center;justify-content:space-between}header b{font-size:29px;letter-spacing:-1.5px}a{color:inherit;text-underline-offset:4px}header a{font-size:14px}
+.hero{padding:65px 0 54px;display:grid;grid-template-columns:0.92fr 1.08fr;gap:54px;align-items:center}h1{font-size:clamp(60px,6.5vw,96px);line-height:.93;letter-spacing:-.07em;margin:0 0 28px}h1 em{font-style:normal;color:#bc3139}.intro{max-width:440px;font-size:20px;line-height:1.45;margin:0}.hero img{display:block;width:100%;border:1px solid #ccc6bc;box-shadow:7px 8px 0 #dfd9ce}.sample{margin:12px 0 0;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
+.install{border-top:1px solid #b7b3ad;padding:30px 0 42px;display:grid;grid-template-columns:3fr 7fr;align-items:center;gap:55px}h2{margin:0;font-size:34px;line-height:1.1;letter-spacing:-.04em}.note{font-size:15px;line-height:1.5;margin:12px 0 0}button{font:inherit}.command{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#251e35;color:white;border-radius:6px;padding:14px 16px}.command code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}.command button{border:0;background:#fff;color:#251e35;padding:8px 13px;border-radius:4px;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #a82130;outline-offset:4px}@media(max-width:760px){.hero,.install{grid-template-columns:1fr;gap:25px}.hero{padding:37px 0}.install{padding:25px 0}.intro{font-size:17px}header{padding:18px 0}.command{align-items:flex-start}.sample{font-size:12px}}
+</style>
+</head>
+<body><header><b>Faros</b><a href="#install">Make my wrap</a></header>
+<main><section class="hero"><div><h1>Your year<br>in <em>AI.</em></h1><p class="intro">Turn the sessions you worked through with AI into a private yearbook. Share a link with your title and stats.</p></div>
+<div><img src="sample-card.png" alt="A sample year-in-review card showing Riley’s aggregate AI activity"><p class="sample"><span>Riley’s fictional year</span><a href="demo.html">Open the yearbook →</a></p></div></section>
+<section id="install" class="install"><div><h2>Make your review</h2><p class="note">Paste this into Codex, Claude Code, Cursor, Copilot, Gemini CLI or Antigravity.</p></div>
+<div class="command"><code id="cmd">Install the Year in Review skill from https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review and make my wrap.</code><button id="copy" type="button" aria-label="Copy the prompt">Copy</button></div>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id);
+byId('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(byId('cmd').textContent);byId('copy').textContent='Copied'}
+ catch{const r=document.createRange();r.selectNodeContents(byId('cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);byId('copy').textContent='Selected'}
+};
+</script></body></html>

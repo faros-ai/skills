@@ -1,0 +1,54 @@
+/* A closing page with a sheet of collectible stamps. */
+.folio .folio-wrap {--slide-floor:var(--ds-surface-neutral-100);--stamp-ink:var(--ds-secondary-brand-950);color:var(--stamp-ink)}
+.folio .folio-wrap::before {
+  inset:0 0 0 auto;width:clamp(.55rem,2vw,2rem);height:auto;aspect-ratio:auto;
+  opacity:1;transform:none;clip-path:none;
+  background:repeating-linear-gradient(145deg,var(--stamp-ink) 0 1rem,var(--ds-yellow-200) 1rem 2rem);
+}
+.folio .folio-wrap .wrap-folio {grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(1rem,4vw,4rem)}
+.folio .folio-wrap .wrap-folio h2 {font-size:clamp(3rem,7vw,7.5rem);line-height:.98;max-width:11ch}
+.folio .folio-wrap .lede {max-width:36ch;line-height:1.35;overflow-wrap:anywhere}
+.folio .folio-wrap :is(button,a):focus-visible {outline:calc(3 * var(--ds-border-width)) solid var(--stamp-ink);outline-offset:calc(4 * var(--ds-border-width))}
+.wrap-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem}
+.wrap-actions .faros-button {min-height:2.875rem;font-size:1rem;font-weight:600;gap:.6rem}
+.wrap-actions a svg {width:1.25rem;height:1.25rem;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wrap-actions [data-go] {
+  border:0;background:transparent;padding:.5rem 0;min-height:2.75rem;font-weight:500;font-size:.9375rem;
+  text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;
+}
+.wrap-actions [data-go]:hover {text-decoration-thickness:2px}
+.folio .folio-wrap .keepsakes {
+  container-type:inline-size;min-width:0;background:var(--stamp-ink);padding:clamp(.75rem,2vw,2rem);
+  box-shadow:.45rem .45rem 0 var(--ds-yellow-200);transform:rotate(2deg);
+}
+.folio .folio-wrap .keepsakes dl {gap:3cqi}
+.folio .folio-wrap .keepsakes dl div {
+  display:flex;flex-direction:column;justify-content:center;text-align:center;gap:2cqi;
+  min-width:0;min-height:31cqi;padding:4cqi 2cqi;transform:none;box-shadow:none;border-radius:0;
+  color:var(--stamp-ink);overflow-wrap:anywhere;
+  mask:radial-gradient(circle at center,transparent calc(2 * var(--ds-border-width)),black calc(2.5 * var(--ds-border-width))) center top / calc(10 * var(--ds-border-width)) calc(10 * var(--ds-border-width)) repeat-x,
+       linear-gradient(black,black) center / 100% calc(100% - calc(10 * var(--ds-border-width))) no-repeat,
+       radial-gradient(circle at center,transparent calc(2 * var(--ds-border-width)),black calc(2.5 * var(--ds-border-width))) center bottom / calc(10 * var(--ds-border-width)) calc(10 * var(--ds-border-width)) repeat-x;
+}
+.folio .folio-wrap .keepsakes dl div:first-child {border-radius:12cqi;mask:none}
+.folio .folio-wrap .keepsakes dl div:nth-child(3) {border-radius:0 7cqi;mask:none}
+.folio .folio-wrap .keepsakes dl div:nth-child(3):last-child {grid-column:1/-1;min-height:23cqi}
+.folio .folio-wrap .keepsakes dt {font-size:clamp(.75rem,3cqi,1rem);line-height:1.2;text-wrap:balance}
+.folio .folio-wrap .keepsakes dd {font:700 clamp(1.25rem,9cqi,4.75rem)/1 var(--ds-font-display);letter-spacing:-.06em}
+@media (max-width:800px) and (orientation:portrait), (max-width:560px) {
+  .folio .folio-wrap .wrap-folio {grid-template-columns:minmax(0,1fr);gap:var(--ds-space-5)}
+  .folio .folio-wrap .wrap-folio h2 {font-size:clamp(2.5rem,10vw,4rem);max-width:none}
+  .folio .folio-wrap .keepsakes {width:min(100%,26rem);justify-self:center;transform:rotate(1deg)}
+  .folio .folio-wrap .wrap-actions {margin-top:var(--ds-space-3);column-gap:1rem}
+}
+@media (max-height:530px) {
+  .folio .folio-wrap .wrap-folio h2 {font-size:clamp(2rem,5vw,3rem)}
+  .folio .folio-wrap .wrap-folio :is(.lede,.wrap-actions) {margin-top:var(--ds-space-2)}
+  .folio .folio-wrap .lede {font-size:1rem}
+  .folio .folio-wrap .keepsakes {width:min(100%,78dvh);justify-self:center;transform:none;padding:.5rem}
+  .folio .folio-wrap .keepsakes dl div {min-height:0;padding:calc(10 * var(--ds-border-width)) calc(5 * var(--ds-border-width))}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .folio .folio-wrap.enter .keepsakes {animation:wrap-postmark var(--motion-surface) var(--motion-ease-enter-long) both}
+  @keyframes wrap-postmark {from {opacity:0;scale:1.04} to {opacity:1;scale:1}}
+}

@@ -1,0 +1,86 @@
+/* Faros Button recipes, from canonical-components. */
+.faros-button {
+  align-items: center;
+  background: var(--faros-button-background);
+  border: var(--ds-border-width) solid var(--faros-button-border);
+  border-radius: var(--ds-radius-sm);
+  box-shadow: var(--faros-button-shadow);
+  color: var(--faros-button-foreground);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  gap: var(--ds-space-1-5);
+  height: var(--ds-control-height-md);
+  justify-content: center;
+  line-height: var(--ds-line-height-control);
+  padding: 0 var(--ds-space-4);
+  text-decoration: none;
+  transition:
+    background var(--motion-feedback) var(--motion-ease-move),
+    box-shadow var(--motion-feedback) var(--motion-ease-move),
+    color var(--motion-feedback) var(--motion-ease-move),
+    transform var(--motion-feedback) var(--motion-ease-move);
+  white-space: nowrap;
+}
+
+.faros-button:hover:not(:disabled, [aria-busy='true']) {
+  background: var(--faros-button-background-hover);
+}
+
+.faros-button:focus-visible {
+  box-shadow: var(--ds-shadow-focus);
+  outline: calc(2 * var(--ds-border-width)) solid var(--ds-secondary-brand-950);
+  outline-offset: var(--ds-space-1);
+}
+
+.faros-button:active:not(:disabled, [aria-busy='true'], .faros-button-link) {
+  transform: scale(var(--motion-press-scale));
+}
+
+.faros-button:disabled,
+.faros-button[aria-busy='true'] {
+  cursor: not-allowed;
+  opacity: var(--ds-opacity-disabled);
+}
+
+.faros-button-primary {
+  --faros-button-background: var(--ds-primary);
+  --faros-button-background-hover: color-mix(
+    in srgb,
+    var(--ds-primary) calc(var(--ds-opacity-hover-solid) * 100%),
+    var(--ds-base-black)
+  );
+  --faros-button-border: var(--ds-primary);
+  --faros-button-foreground: var(--ds-primary-foreground);
+  --faros-button-shadow: var(--ds-shadow-xs);
+}
+
+.faros-button-secondary {
+  --faros-button-background: var(--ds-secondary);
+  --faros-button-background-hover: color-mix(
+    in srgb,
+    var(--ds-secondary) calc(var(--ds-opacity-hover-solid) * 100%),
+    var(--ds-base-black)
+  );
+  --faros-button-border: var(--ds-secondary);
+  --faros-button-foreground: var(--ds-secondary-foreground);
+  --faros-button-shadow: var(--ds-shadow-xs);
+}
+
+.faros-button-outline {
+  --faros-button-background: var(--ds-background);
+  --faros-button-background-hover: var(--ds-accent);
+  --faros-button-border: var(--ds-border);
+  --faros-button-foreground: var(--ds-foreground);
+  --faros-button-shadow: var(--ds-shadow-xs);
+}
+
+.faros-button-ghost {
+  --faros-button-background: transparent;
+  --faros-button-background-hover: var(--ds-accent);
+  --faros-button-border: transparent;
+  --faros-button-foreground: var(--ds-foreground);
+  --faros-button-shadow: none;
+}

@@ -1,0 +1,58 @@
+/* A midnight record sleeve. The chart slips out over a grooved vinyl disc. */
+.folio .folio-cover {
+  --sleeve:var(--ds-secondary-brand-950);
+  --slide-floor:var(--sleeve);
+}
+.folio .folio-cover .cover-copy {min-width:0;overflow-wrap:anywhere}
+.folio .folio-cover .folio-kicker {
+  --chapter-accent:var(--ds-yellow-200);
+  font-family:var(--ds-font-mono);
+  transform:rotate(-3deg);
+}
+.folio .folio-cover h1 {text-wrap:balance;letter-spacing:-.065em}
+.folio .folio-cover .cover-year {
+  color:var(--ds-secondary-brand-800);
+  -webkit-text-stroke:0;
+  letter-spacing:-.095em;
+  opacity:.56;
+}
+.folio .folio-cover .signal-wrap::before {
+  inset:50% auto auto 54%;
+  width:103%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(circle,var(--ds-pink-200) 0 24%,transparent 24.2%),
+    repeating-radial-gradient(circle,transparent 0 calc(5 * var(--ds-border-width)),var(--sleeve) calc(6 * var(--ds-border-width)) calc(7 * var(--ds-border-width))),
+    conic-gradient(from 15deg,var(--ds-primary),var(--ds-indigo-300) 12%,var(--ds-primary) 24% 50%,var(--ds-indigo-300) 62%,var(--ds-primary) 74%);
+}
+.folio .folio-cover .year-signal {
+  border:0;
+  border-radius:0;
+  transform:rotate(-4deg);
+  box-shadow:.45rem .55rem 0 var(--ds-pink-200);
+}
+.folio .folio-cover .year-signal figcaption {flex-wrap:wrap}
+.folio .folio-cover .signal-burst {
+  background:var(--ds-yellow-200);
+  right:4%;
+  top:auto;
+  bottom:94%;
+  width:min(17%,9dvh);
+}
+@media (max-width:680px) and (orientation:portrait) {
+  .folio .folio-cover .signal-wrap::before {width:81%;left:63%;top:63%}
+  .folio .folio-cover .year-signal {transform:rotate(-1.5deg)}
+  .folio .folio-cover .signal-burst {width:10%;bottom:90%;right:0}
+}
+@media (orientation:landscape) and (max-height:560px) {
+  .folio .folio-cover .signal-wrap::before {width:min(100%,78dvh);left:50%}
+  .folio .folio-cover .year-signal {transform:rotate(-1deg)}
+  .folio .folio-cover .signal-burst {display:none}
+  .folio .folio-cover .folio-kicker {transform:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .folio .folio-cover .year-signal {transition:transform var(--motion-surface) var(--motion-ease-enter-long)}
+  .folio .folio-cover .cover-stage:focus-within .year-signal {transform:rotate(0)}
+}

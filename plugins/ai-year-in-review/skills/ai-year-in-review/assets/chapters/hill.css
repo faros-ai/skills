@@ -1,0 +1,75 @@
+/* A grand sunrise for a very minor summit. Keep the flag and peak tied
+   to the same horizon, independent of the length of the declaration. */
+.folio .folio-hill {
+  --body-ink:var(--ds-secondary-brand-950);
+  --slide-floor:var(--ds-yellow-100);
+  --flag:min(16dvh,26vw,10rem);
+  --peak:calc(var(--mast) + var(--flag) + 1dvh);
+  color:var(--body-ink);
+  padding-top:calc(var(--peak) + 5dvh);
+  background:
+    radial-gradient(circle at 50% var(--peak),var(--ds-yellow-200) 0 calc(var(--flag) * 1.04),transparent calc(var(--flag) * 1.05)),
+    repeating-conic-gradient(from -6deg at 50% var(--peak),var(--ds-base-white) 0deg 12deg,var(--slide-floor) 12deg 24deg);
+}
+.folio .folio-hill::before {
+  inset:var(--peak) 0 0;
+  height:auto;
+  clip-path:none;
+  background:
+    radial-gradient(ellipse 74% 102% at 50% 102%,var(--ds-base-white) 99.4%,var(--body-ink) 99.5% 100%,transparent 100.1%),
+    radial-gradient(ellipse 52% 96% at 0 100%,var(--ds-secondary-brand-950) 99.4%,var(--body-ink) 99.5% 100%,transparent 100.1%),
+    radial-gradient(ellipse 54% 91% at 100% 100%,var(--ds-secondary-brand-950) 99.4%,var(--body-ink) 99.5% 100%,transparent 100.1%);
+}
+.folio .folio-hill .chapter-mark {
+  inset:calc(var(--peak) - var(--flag) * .82) auto auto 50%;
+  width:var(--flag);
+  transform:translateX(-46%);
+  opacity:1;
+  background:none;
+  box-shadow:none;
+  color:var(--body-ink);
+}
+.folio .folio-hill .chapter-mark svg {width:100%;height:100%}
+.folio .folio-hill .chapter-mark path {fill:var(--ds-secondary-brand-950)}
+.folio .folio-hill .principle-stage {
+  width:100%;max-width:76rem;text-align:center;
+}
+.folio .folio-hill .folio-kicker {
+  margin:0 auto clamp(.65rem,2dvh,1.5rem);
+  background:var(--body-ink);color:var(--ds-base-white);
+  font-family:var(--ds-font-mono);transform:rotate(-3deg);
+  padding-inline:var(--ds-space-5);
+}
+.folio .folio-hill .principle {color:inherit;padding:0}
+.folio .folio-hill .principle h2 {
+  max-width:19ch;margin-inline:auto;
+  font-size:clamp(2rem,min(8vw,11dvh),8rem);
+  font-weight:700;line-height:.98;letter-spacing:-.06em;text-wrap:balance;
+  text-shadow:.035em .04em var(--ds-yellow-200);
+}
+.folio .folio-hill .principle .lede {
+  max-width:52ch;margin-inline:auto;text-wrap:balance;
+  line-height:1.4;
+}
+@media (orientation:portrait) {
+  .folio .folio-hill {--flag:min(15dvh,30vw);padding-top:calc(var(--peak) + 3dvh)}
+  .folio .folio-hill .principle h2 {font-size:clamp(2rem,10vw,6rem)}
+  .folio .folio-hill .principle .lede {font-size:clamp(1rem,4.3vw,1.25rem)}
+}
+@media (max-height:560px) {
+  .folio .folio-hill {--flag:13dvh;padding-top:calc(var(--peak) + 2dvh)}
+  .folio .folio-hill .principle h2 {font-size:clamp(1.45rem,8dvh,2.7rem);max-width:26ch}
+  .folio .folio-hill .principle .lede {font-size:1rem;line-height:1.25;margin-top:var(--ds-space-2);max-width:66ch}
+  .folio .folio-hill .folio-kicker {margin-bottom:var(--ds-space-2);padding-block:var(--ds-space-1)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .folio .folio-hill.enter .chapter-mark svg {
+    transform-origin:30% 82%;
+    animation:hill-plant var(--motion-surface) var(--motion-ease-enter-long) both;
+  }
+}
+@keyframes hill-plant {
+  0% {transform:translateY(-65%) rotate(-22deg);opacity:0}
+  65% {transform:translateY(0) rotate(8deg);opacity:1}
+  100% {transform:rotate(0)}
+}

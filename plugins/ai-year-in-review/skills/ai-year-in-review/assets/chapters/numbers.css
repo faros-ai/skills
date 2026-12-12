@@ -1,0 +1,61 @@
+/* A continuous-feed printout on a dark press bed. */
+.folio .folio-numbers {
+  --slide-floor:var(--ds-secondary-brand-950);
+  --chapter-accent:var(--ds-yellow-200);
+}
+.folio .folio-numbers::before {
+  inset:0;height:auto;clip-path:none;
+  background:repeating-radial-gradient(circle at 95% 105%,transparent 0 3.5rem,var(--ds-secondary-brand-800) 3.5rem 4rem);
+}
+.folio .folio-numbers .metrics-stage {
+  max-width:60rem;grid-template-columns:minmax(0,1fr);gap:clamp(1rem,3dvh,2rem);
+}
+.folio .folio-numbers .metrics-heading h2 {
+  color:var(--ds-base-white);font-size:clamp(2rem,5vw,4.5rem);line-height:1.02;
+}
+.folio .folio-numbers .chapter-mark {top:4%;right:2%;z-index:0;width:min(8vw,6rem)}
+.folio .folio-numbers .stats-receipt {
+  position:relative;transform:none;background:var(--ds-background);
+  padding:clamp(1rem,3vw,2.5rem) clamp(1.25rem,4vw,3.25rem);
+  box-shadow:.55rem .65rem 0 var(--ds-secondary-brand-950);
+  transition:box-shadow var(--motion-surface) var(--motion-ease-enter-long);
+}
+.folio .folio-numbers .stats-receipt::before,
+.folio .folio-numbers .stats-receipt::after {
+  content:"";position:absolute;inset:0 auto 0 .35rem;width:.5rem;pointer-events:none;
+  background:radial-gradient(circle,var(--ds-secondary-brand-950) calc(3 * var(--ds-border-width)),transparent calc(3.5 * var(--ds-border-width))) center / 100% 1.1rem repeat-y;
+}
+.folio .folio-numbers .stats-receipt::after {left:auto;right:.35rem}
+.folio .folio-numbers .coverage-date {font-family:var(--ds-font-mono);color:var(--ds-foreground)}
+.folio .folio-numbers .session-metrics {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr);
+  border-block:calc(2 * var(--ds-border-width)) dashed var(--ds-secondary-brand-800);padding-block:var(--ds-space-4);
+}
+.folio .folio-numbers .session-metrics dd {
+  font-size:clamp(1.65rem,4.6vw,4rem);overflow-wrap:anywhere;
+}
+.folio .folio-numbers .session-metrics div:nth-child(2) dd {color:var(--ds-secondary-brand-800)}
+.folio .folio-numbers .session-metrics dt,
+.folio .folio-numbers .activity figcaption {color:var(--ds-foreground);font-weight:500}
+.folio .folio-numbers .activity-ticks,
+.folio .folio-numbers .activity-grid {gap:clamp(var(--ds-border-width),.2vw,calc(3 * var(--ds-border-width)))}
+.folio .folio-numbers .activity-ticks span {white-space:nowrap;overflow-wrap:normal}
+@media (orientation:portrait), (max-width:48rem) {
+  .folio .folio-numbers .chapter-mark {display:none}
+  .folio .folio-numbers .metrics-heading h2 {font-size:clamp(2rem,8vw,3.5rem)}
+  .folio .folio-numbers .session-metrics {gap:var(--ds-space-1)}
+  .folio .folio-numbers .session-metrics dd {font-size:clamp(1.15rem,5.4vw,2.6rem)}
+  .folio .folio-numbers .coverage-date {font-size:var(--ds-font-size-xs)}
+}
+@media (orientation:landscape) and (max-height:40rem) {
+  .folio .folio-numbers .chapter-mark {display:none}
+  .folio .folio-numbers .metrics-heading h2 {font-size:1.65rem}
+  .folio .folio-numbers .metrics-stage {gap:var(--ds-space-2)}
+  .folio .folio-numbers .stats-receipt {padding:var(--ds-space-3) var(--ds-space-6)}
+  .folio .folio-numbers .session-metrics {padding-block:var(--ds-space-2)}
+  .folio .folio-numbers .session-metrics dd {font-size:1.6rem}
+  .folio .folio-numbers .activity-grid i {max-height:.5rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  .folio .folio-numbers .stats-receipt {transition:none}
+}

@@ -1,0 +1,75 @@
+/* A presentation certificate with a pleated prize ribbon behind the cup. */
+.folio .folio-critic {
+  --slide-floor:var(--ds-secondary-brand-950);
+  --chapter-accent:var(--ds-yellow-200);
+}
+.folio .folio-critic .citation-stage {
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  gap:clamp(1rem,3vw,3rem);
+  padding:clamp(2rem,4vw,4rem);
+  border:calc(4 * var(--ds-border-width)) double var(--ds-secondary-brand-950);
+  outline:var(--ds-border-width) solid var(--ds-secondary-brand-950);
+  outline-offset:calc(-12 * var(--ds-border-width));
+  background:var(--ds-background);
+  box-shadow:0 calc(7 * var(--ds-border-width)) 0 var(--chapter-accent);
+  isolation:isolate;
+}
+.folio .folio-critic .citation-copy {grid-area:1/1;min-width:0}
+.folio .folio-critic .folio-kicker {
+  font-family:var(--ds-font-mono);
+  padding-inline:1.25em;
+  clip-path:polygon(0 0,100% 0,calc(100% - .55em) 50%,100% 100%,0 100%,.55em 50%);
+}
+.folio .folio-critic h2 {
+  font-size:clamp(2.6rem,min(5.4vw,9dvh),5rem);
+  line-height:1.03;
+  text-wrap:balance;
+}
+.folio .folio-critic .citation-stage::before,
+.folio .folio-critic .citation-art {
+  grid-area:1/2;
+  place-self:center;
+  width:100%;
+  max-width:min(39dvh,21rem);
+  height:auto;
+  aspect-ratio:1;
+}
+.folio .folio-critic .citation-stage::before {
+  content:"";
+  pointer-events:none;
+  background:radial-gradient(circle,var(--chapter-accent) 57%,transparent 57.5%),
+    repeating-conic-gradient(var(--chapter-accent) 0deg 6deg,var(--ds-yellow-100) 6deg 12deg);
+  border-radius:50%;
+}
+.folio .folio-critic .citation-art {
+  position:relative;
+  object-fit:contain;
+  width:82%;
+  max-width:min(32dvh,17rem);
+  background:var(--ds-secondary-brand-950);border-radius:50%;mix-blend-mode:normal;
+  box-shadow:none;
+  transform:rotate(5deg);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .folio .folio-critic.enter .citation-art {
+    animation:critic-present var(--motion-surface) var(--motion-ease-enter-long) both;
+  }
+  @keyframes critic-present {
+    from {transform:scale(.8) rotate(-10deg)}
+    to {transform:scale(1) rotate(5deg)}
+  }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .folio .folio-critic .citation-stage {grid-template-columns:minmax(0,1fr);padding:1.5rem;gap:.75rem;text-align:center}
+  .folio .folio-critic .citation-stage::before {grid-area:1/1;max-width:min(18dvh,9rem)}
+  .folio .folio-critic .citation-art {grid-area:1/1;max-width:min(15dvh,7.5rem)}
+  .folio .folio-critic .citation-copy {grid-area:2/1}
+  .folio .folio-critic :is(.folio-kicker,h2,.lede) {margin-inline:auto}
+  .folio .folio-critic h2 {font-size:clamp(2rem,8vw,3.5rem)}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .folio .folio-critic .citation-stage {padding:1.25rem;gap:.75rem;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .folio .folio-critic h2 {font-size:clamp(1.6rem,4.3vw,2.75rem)}
+  .folio .folio-critic .folio-kicker {margin-bottom:.45rem;padding-block:.2rem}
+  .folio .folio-critic .lede {font-size:var(--ds-font-size-md);line-height:1.3;margin-top:.5rem}
+}

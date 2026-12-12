@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-design-system="v2" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>__TITLE__</title>
+<style>
+__FONTS__
+__CSS__
+/* If a viewer blocks or interrupts scripts, keep the review readable by scrolling. */
+html:not(.review-ready),html:not(.review-ready) body {height:auto;overflow:visible}
+html:not(.review-ready) :is(.mast,.controls,#months,[data-go],.card-footer,#share-wrap) {display:none!important}
+html:not(.review-ready) .folio .slide[hidden],html:not(.review-ready) .folio .story-card[hidden] {display:grid!important}
+html:not(.review-ready) .folio .slide {height:auto;min-height:100vh;overflow:visible}
+html.review-ready .scroll-fallback {display:none}
+</style>
+</head>
+<body class="folio" data-opening="true">
+<header class="mast">
+  <button id="index-button" class="edition" type="button" aria-haspopup="dialog" aria-label="Faros, open the slide list">
+    <img src="data:image/svg+xml;base64,__LOGO__" alt="Faros" width="815" height="176"><span>Year in review</span>
+  </button>
+  <div class="progress" role="group" aria-label="Review progress"><span id="fraction"></span><span class="track" aria-hidden="true"><span id="progress-fill"></span></span></div>
+  <button id="sources-button" class="faros-button faros-button-outline" type="button" aria-haspopup="dialog">Sources</button>
+</header>
+<main id="story">
+__SLIDES__
+  <section class="slide paper" id="months" data-title="Monthly archive" aria-labelledby="months-title" hidden>
+    <div class="stage months-stage">
+      <div>
+        <p class="folio-kicker">The archive</p>
+        <h2 id="months-title" tabindex="-1">The year by month.</h2>
+        <div id="month-tabs" class="month-tabs" aria-label="Months" role="group"></div>
+      </div>
+      <article class="month-feature" id="month-detail" aria-live="polite"></article>
+    </div>
+  </section>
+</main>
+<footer class="controls">
+  <button type="button" id="previous" class="faros-button faros-button-outline nav-btn" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+  <button type="button" id="chapters" class="faros-button faros-button-ghost" aria-haspopup="dialog">Slides</button>
+  <button type="button" id="next" class="faros-button faros-button-primary nav-btn" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+</footer>
+<dialog id="details-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-body"><div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" class="faros-button faros-button-outline" aria-label="Close dialog">Close</button></form></div><div id="dialog-content"></div></div>
+</dialog>
+__PREVIEW__
+<script id="review-data" type="application/json">__DATA__</script>
+<script>
+__JS__
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* One ruled chronology. Each observation carries equal visual weight. */
+.folio .folio-change {
+  --slide-floor:var(--ds-background);
+  --chapter-accent:var(--ds-yellow-100);
+  --rail:var(--ds-secondary-brand-950);
+}
+.folio .folio-change .chapter-mark,.folio .folio-change::before {display:none}
+.folio .folio-change h2 {max-width:25ch;text-wrap:balance}
+.folio .folio-change .change-timeline {
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  gap:0;margin:clamp(1.5rem,6dvh,4rem) 0 0;
+}
+.folio .folio-change .change-timeline li {
+  --body-ink:var(--rail);
+  position:relative;display:block;min-width:0;
+  border:0;border-top:calc(2 * var(--ds-border-width)) solid var(--rail);border-radius:0;
+  background:transparent;box-shadow:none;padding:var(--ds-space-5) 8% 0 0;
+}
+.folio .folio-change .change-timeline li::before {
+  content:"";position:absolute;left:0;top:calc(-1 * var(--ds-border-width));transform:translateY(-50%);
+  width:1rem;height:1rem;border:calc(3 * var(--ds-border-width)) solid var(--rail);border-radius:50%;
+  background:var(--ds-yellow-100);box-shadow:0 0 0 calc(4 * var(--ds-border-width)) var(--slide-floor);
+}
+.folio .folio-change .change-timeline .folio-kicker {
+  display:block;width:fit-content;max-width:100%;white-space:normal;
+  background:transparent;padding:0;margin:0 0 var(--ds-space-2);
+  font:700 clamp(1.25rem,2.4vw,2.25rem)/1.15 var(--ds-font-display);
+  letter-spacing:-.035em;
+}
+.folio .folio-change .change-timeline .lede {max-width:38ch;text-wrap:pretty}
+@media (orientation:portrait), (max-width:540px) {
+  .folio .folio-change .change-timeline {grid-auto-flow:row;margin-top:var(--ds-space-4)}
+  .folio .folio-change .change-timeline li {
+    border:0;border-left:calc(2 * var(--ds-border-width)) solid var(--rail);padding:0 0 var(--ds-space-4) var(--ds-space-5);
+  }
+  .folio .folio-change .change-timeline li:last-child {padding-bottom:0;border-color:transparent}
+  .folio .folio-change .change-timeline li::before {left:calc(-1 * var(--ds-border-width));top:.7rem;transform:translate(-50%,-50%)}
+  .folio .folio-change .change-timeline .folio-kicker {margin-bottom:var(--ds-space-1)}
+  .folio .folio-change .change-timeline .lede {max-width:none;font-size:var(--ds-font-size-md);line-height:1.35}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .folio .folio-change h2 {font-size:clamp(1.5rem,4vw,2.25rem);max-width:none}
+  .folio .folio-change .change-timeline {margin-top:var(--ds-space-4)}
+  .folio .folio-change .change-timeline .folio-kicker {font-size:var(--ds-font-size-md);margin-bottom:var(--ds-space-1)}
+  .folio .folio-change .change-timeline .lede {font-size:var(--ds-font-size-sm);line-height:1.3}
+}

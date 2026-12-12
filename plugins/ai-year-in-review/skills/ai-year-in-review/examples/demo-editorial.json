@@ -1,0 +1,200 @@
+{
+  "version": 2,
+  "slides": {
+    "catchphrase": {
+      "title": "Show me what happens next.",
+      "body": [
+        "You asked it at the door scanner and again at the wrong button. In both tests, the important part was what the visitor could do next."
+      ],
+      "sources": [
+        "fiction-03",
+        "fiction-09"
+      ]
+    },
+    "tools": {
+      "title": "If it keeps coming up, | it gets its own tool.",
+      "body": [
+        "A named handoff checklist, a label reprint tool, and a searchable map all started as chores the crew kept doing by hand."
+      ],
+      "sources": [
+        "fiction-02",
+        "fiction-04",
+        "fiction-08"
+      ],
+      "art": {
+        "file": "artwork/museum-check-in.webp",
+        "alt": "Museum admission slips, a tally card, and a folded map with a red route.",
+        "kind": "illustration"
+      }
+    },
+    "hill": {
+      "title": "Make a mistake on purpose.",
+      "body": [
+        "You tried an expired pass and the wrong language on purpose. It was the only way to see if visitors could recover on their own."
+      ],
+      "sources": [
+        "fiction-03",
+        "fiction-09"
+      ]
+    },
+    "critic": {
+      "title": "Keeper of the Rehearsal Keys.",
+      "body": [
+        "You ran each plan through the same broken-reader rehearsal. One got a visitor through the door. That settled it."
+      ],
+      "sources": [
+        "fiction-03",
+        "fiction-07"
+      ]
+    },
+    "craft": {
+      "title": "You build a model to explain it.",
+      "body": [
+        "You drew the path on a pocket map, then used a paper doorway to show where a first-time visitor might miss the turn."
+      ],
+      "sources": [
+        "fiction-05",
+        "fiction-08",
+        "fiction-10"
+      ],
+      "art": {
+        "file": "artwork/miniature-museum-route.webp",
+        "alt": "A white model of a museum hallway with a red route leading around a corner to a doorway.",
+        "kind": "illustration"
+      }
+    },
+    "privacy": {
+      "title": "You leave people a way back.",
+      "body": [
+        "You asked for a reset a volunteer could reach and a way for visitors to change their audio-guide choice halfway through."
+      ],
+      "sources": [
+        "fiction-06",
+        "fiction-09"
+      ]
+    },
+    "moves": {
+      "title": "Three moves that stuck.",
+      "body": [],
+      "sources": [
+        "fiction-04",
+        "fiction-07",
+        "fiction-11"
+      ],
+      "cards": [
+        {
+          "tag": "April",
+          "title": "Gave rehearsal labels a repeatable source",
+          "body": "The crew could print replacement labels from the same list, including when someone joined halfway through."
+        },
+        {
+          "tag": "July",
+          "title": "Tested the tour with an expired pass",
+          "body": "The rehearsal exposed a dead end. A new screen let a volunteer send the visitor back to check-in."
+        },
+        {
+          "tag": "November",
+          "title": "Made the welcome guide useful off-site",
+          "body": "The team tried the downloaded guide in airplane mode. The instructions and map both opened."
+        }
+      ]
+    },
+    "partner": {
+      "title": "The volunteer at the second door.",
+      "body": [
+        "You wrote the route. The door volunteer walked it without a ticket and showed you which instruction needed to move out of a tooltip."
+      ],
+      "sources": [
+        "fiction-03",
+        "fiction-07"
+      ]
+    },
+    "cast": {
+      "title": "Three tiny trophies.",
+      "body": [],
+      "sources": [
+        "fiction-04",
+        "fiction-08",
+        "fiction-11"
+      ],
+      "cards": [
+        {
+          "tag": "Label printer",
+          "title": "Best Supporting Label",
+          "body": "It let the crew replace one damaged label without rebuilding the whole sheet.",
+          "selector": "Labels"
+        },
+        {
+          "tag": "Map index",
+          "title": "Best at Remembering the Way",
+          "body": "It kept the venue notes attached to the stops where the crew needed them.",
+          "selector": "Map"
+        },
+        {
+          "tag": "Offline guide",
+          "title": "Least Dependent on a Signal",
+          "body": "It opened on a test device in airplane mode.",
+          "selector": "Offline"
+        }
+      ]
+    },
+    "channel": {
+      "title": "#works-until-the-door",
+      "body": [],
+      "sources": [
+        "fiction-03",
+        "fiction-07",
+        "fiction-11"
+      ],
+      "threads": [
+        [
+          "Entry pass",
+          "Test pass scanned",
+          "Try an expired pass"
+        ],
+        [
+          "Guide",
+          "Map opened offline",
+          "Try a screen reader"
+        ],
+        [
+          "Handoff",
+          "Checklist has an owner",
+          "Try the shift change"
+        ]
+      ]
+    },
+    "change": {
+      "title": "From making it work | to helping someone recover.",
+      "body": [],
+      "sources": [
+        "fiction-01",
+        "fiction-07",
+        "fiction-12"
+      ],
+      "moments": [
+        {
+          "label": "January",
+          "body": "You asked AI what it could do with the venue notes."
+        },
+        {
+          "label": "July",
+          "body": "A broken-reader rehearsal showed where the tour stranded a visitor."
+        },
+        {
+          "label": "December",
+          "body": "A new volunteer could run the handoff without you."
+        }
+      ]
+    }
+  },
+  "months": {
+    "2026-07": {
+      "title": "The rehearsal with an expired pass",
+      "body": "A visitor needed a route back to check-in. The crew rehearsed it with a broken reader.",
+      "sources": [
+        "fiction-07"
+      ]
+    }
+  }
+}

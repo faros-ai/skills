@@ -1,0 +1,69 @@
+/* A printer's proof. Align the example and its reading along a single rule. */
+.folio .folio-craft {
+  --slide-floor:var(--ds-background);
+  --chapter-accent:var(--ds-yellow-100);
+}
+.folio .folio-craft .stage {
+  max-width:68rem;
+  border-block-start:calc(2 * var(--ds-border-width)) solid var(--ds-secondary-brand-950);
+  padding-block-start:clamp(1.25rem,4dvh,3rem);
+}
+.folio .folio-craft .stage::before {
+  content:"";
+  position:absolute;
+  inset:calc(-2 * var(--ds-border-width)) 0 auto auto;
+  width:22%;
+  height:.55rem;
+  background:linear-gradient(90deg,var(--ds-yellow-100) 33%,var(--ds-secondary-brand-100) 33% 66%,var(--ds-secondary-brand-950) 66%);
+  pointer-events:none;
+}
+.folio .folio-craft .folio-kicker {
+  font-family:var(--ds-font-mono);
+  transform:rotate(-1.5deg);
+}
+.folio .folio-craft h2 {
+  max-width:17ch;
+  font-size:clamp(2.3rem,4.6vw,4.8rem);
+  line-height:1.04;
+  text-wrap:balance;
+}
+.folio .folio-craft h2 em {
+  color:inherit;
+  font-style:normal;
+  background:linear-gradient(transparent 78%,var(--chapter-accent) 78% 95%,transparent 95%);
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.folio .folio-craft .private-note {
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  column-gap:clamp(2rem,5vw,5rem);
+  align-items:start;
+}
+.folio .folio-craft .private-note .folio-kicker {grid-column:1/-1;justify-self:start}
+.folio .folio-craft .private-note .lede {grid-column:2}
+.folio .folio-craft .private-note h2 + .lede {margin-block-start:.4rem}
+.folio .folio-craft .art-stage {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.folio .folio-craft .art-stage > div {min-width:0}
+.folio .folio-craft .folio-art {
+  transform:none;
+  border-radius:0;
+  box-shadow:-.55rem .55rem var(--chapter-accent);
+}
+.folio .folio-craft .folio-art img {height:auto;max-height:48dvh;object-fit:contain}
+@media (max-width:800px), (orientation:portrait) {
+  .folio .folio-craft .private-note {display:block}
+  .folio .folio-craft .private-note h2 + .lede {margin-block-start:var(--ds-space-4)}
+  .folio .folio-craft .art-stage {grid-template-columns:minmax(0,1fr);gap:var(--ds-space-4)}
+  .folio .folio-craft .folio-art {grid-area:auto;width:min(95%,44dvh);justify-self:center}
+  .folio .folio-craft h2 {font-size:clamp(2rem,7.8vw,4rem)}
+  .folio .folio-craft .lede {max-width:54ch}
+}
+@media (orientation:landscape) and (max-height:550px) {
+  .folio .folio-craft .stage {padding-block-start:var(--ds-space-3)}
+  .folio .folio-craft .art-stage {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .folio .folio-craft .folio-art {grid-area:1/1;width:94%}
+  .folio .folio-craft h2 {font-size:clamp(1.5rem,4vw,2.5rem)}
+  .folio .folio-craft .folio-kicker {margin-block-end:var(--ds-space-2);padding-block:var(--ds-space-1)}
+  .folio .folio-craft .lede {font-size:1rem;line-height:1.35;margin-block-start:var(--ds-space-2)}
+}

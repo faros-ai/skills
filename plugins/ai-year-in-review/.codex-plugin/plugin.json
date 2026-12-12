@@ -1,0 +1,20 @@
+{
+  "name": "ai-year-in-review",
+  "version": "1.0.0",
+  "description": "Turn your AI sessions into a private yearbook, discover your AI type and share a card with your stats.",
+  "author": {
+    "name": "Faros AI"
+  },
+  "homepage": "https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI Year in Review",
+    "shortDescription": "Turn your AI sessions into a private yearbook, discover your AI type and share a card with your stats.",
+    "category": "Productivity",
+    "developerName": "Faros AI",
+    "brandColor": "#E10014",
+    "defaultPrompt": [
+      "Make my AI year in review"
+    ]
+  }
+}

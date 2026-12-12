@@ -1,0 +1,76 @@
+/* A dedication. The two overlapping discs share the same byline. */
+.folio .folio-partner {
+  --slide-floor:var(--ds-background);
+  --chapter-mark:var(--ds-yellow-200);
+  --chapter-accent:transparent;
+  --pair-size:clamp(3rem,8vmin,6rem);
+  grid-template-rows:auto auto;
+  align-content:safe center;
+  row-gap:var(--ds-space-4);
+  overflow-y:auto;
+}
+.folio .folio-partner .chapter-mark {
+  position:relative;
+  inset:auto;
+  justify-self:center;
+  width:var(--pair-size);
+  border-radius:50%;
+  opacity:1;
+  transform:translateX(-16%) rotate(-6deg);
+  box-shadow:calc(var(--pair-size) * .32) 0 0 var(--ds-secondary-brand-200);
+}
+.folio .folio-partner .chapter-mark svg {transform:translateX(20%) rotate(6deg)}
+.folio .folio-partner .private-note {
+  text-align:center;
+  max-width:62rem;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.folio .folio-partner .folio-kicker {
+  padding:0;
+  font-family:var(--ds-font-mono);
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+.folio .folio-partner .private-note > * {margin-inline:auto}
+.folio .folio-partner .stage h2 {
+  max-width:100%;
+  font-size:clamp(2.5rem,min(8vw,11dvh),7rem);
+  line-height:1.03;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.folio .folio-partner .lede {max-width:49ch}
+.folio .folio-partner .art-stage {
+  max-width:68rem;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:clamp(1rem,4vw,4rem);
+}
+.folio .folio-partner .art-stage h2 {font-size:clamp(2rem,min(5vw,9dvh),5rem)}
+.folio .folio-partner .folio-art {
+  margin:0;
+  background:var(--ds-background);
+  padding:var(--ds-space-2);
+  border:0;
+  border-radius:0;
+  box-shadow:var(--ds-shadow-card);
+  transform:rotate(2deg);
+}
+.folio .folio-partner .folio-art img {height:auto;max-height:42dvh;object-fit:contain}
+@media (max-width:44rem) {
+  .folio .folio-partner .art-stage {grid-template-columns:minmax(0,1fr);text-align:center}
+  .folio .folio-partner .art-stage :is(.folio-kicker,.lede) {margin-inline:auto}
+  .folio .folio-partner .folio-art {width:min(88%,34dvh);justify-self:center}
+}
+@media (max-height:34rem) {
+  .folio .folio-partner {--pair-size:2rem;row-gap:var(--ds-space-2)}
+  .folio .folio-partner .stage h2 {font-size:clamp(1.75rem,7dvh,2.5rem)}
+  .folio .folio-partner .folio-kicker {margin-bottom:var(--ds-space-2)}
+  .folio .folio-partner .lede {font-size:var(--ds-font-size-md);line-height:1.35;margin-top:var(--ds-space-2)}
+}
+@media (orientation:landscape) and (max-height:34rem) {
+  .folio .folio-partner .art-stage {grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .folio .folio-partner .folio-art {width:100%}
+}

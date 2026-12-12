@@ -1,0 +1,66 @@
+/* A tabbed agenda. Each highlighted margin collects the questions still open. */
+.folio .folio-channel {
+  --slide-floor:var(--ds-surface-neutral-100);
+  --chapter-accent:var(--ds-secondary-brand-950);
+}
+.folio .folio-channel .channel-stage {
+  max-width:68rem;
+  max-height:100%;
+  overflow:auto;
+  padding:0 var(--ds-space-2) var(--ds-space-2) 0;
+}
+.folio .folio-channel .folio-kicker {
+  margin:0;
+  color:var(--ds-base-white);
+  border-radius:var(--ds-radius-lg) var(--ds-radius-lg) 0 0;
+  padding-inline:var(--ds-space-5);
+}
+.folio .folio-channel .channel-card {
+  --inset:clamp(1rem,3.2vw,2.75rem);
+  padding:clamp(1rem,3dvh,2rem) var(--inset);
+  border:0;
+  border-radius:0 var(--ds-radius-lg) var(--ds-radius-lg);
+  box-shadow:var(--ds-space-2) var(--ds-space-2) 0 var(--ds-secondary-brand-100);
+}
+.folio .folio-channel .channel-fiction {
+  font-family:var(--ds-font-mono);
+  font-weight:500;
+  color:var(--ds-secondary-brand-950);
+  text-decoration:underline var(--ds-secondary-brand-100) .22em;
+  text-underline-offset:.18em;
+}
+.folio .folio-channel .channel-card h2 {
+  font-size:clamp(2rem,5.2vw,4.6rem);
+  line-height:1.06;
+  max-width:none;
+}
+.folio .folio-channel .lede {max-width:68ch;margin-top:var(--ds-space-2)}
+.folio .folio-channel .channel-threads {margin-top:clamp(.75rem,3dvh,2rem)}
+.folio .folio-channel .channel-threads li {
+  grid-template-columns:minmax(0,.65fr) minmax(0,1fr) minmax(0,1.15fr);
+  gap:0 var(--ds-space-4);
+  padding:0;
+  font-size:var(--ds-font-size-md);
+  line-height:1.4;
+  border-color:var(--ds-secondary-brand-100);
+}
+.folio .folio-channel .channel-threads li:first-child {border-color:var(--ds-secondary-brand-950)}
+.folio .folio-channel .channel-threads li > * {min-width:0;padding-block:var(--ds-space-3)}
+.folio .folio-channel .channel-threads span:last-child {
+  background:var(--ds-yellow-50);
+  padding-inline:var(--ds-space-3);
+  font-weight:500;
+}
+@media (max-width:42.5rem) and (orientation:portrait), (max-width:32rem) {
+  .folio .folio-channel .channel-threads li {grid-template-columns:minmax(0,1fr);padding-block:var(--ds-space-2)}
+  .folio .folio-channel .channel-threads li > * {padding-block:var(--ds-space-1)}
+  .folio .folio-channel .channel-threads span:last-child {margin-top:var(--ds-space-1);padding-inline:var(--ds-space-2)}
+  .folio .folio-channel .channel-threads [data-label]::before {content:attr(data-label) ': ';font-weight:700}
+}
+@media (max-height:46rem), (max-width:43rem) {
+  .folio .folio-channel .channel-card {padding:var(--ds-space-3)}
+  .folio .folio-channel .channel-card h2 {font-size:clamp(1.65rem,4.5vw,2.6rem)}
+  .folio .folio-channel .lede,.folio .folio-channel .channel-threads li {font-size:var(--ds-font-size-sm);line-height:1.35}
+  .folio .folio-channel .channel-threads {margin-top:var(--ds-space-3)}
+  .folio .folio-channel .channel-threads li > * {padding-block:var(--ds-space-1)}
+}

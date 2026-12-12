@@ -1,0 +1,53 @@
+/* A prompt on neutral graph paper. The insertion point lands after the reveal. */
+.folio .folio-tools {
+  --slide-floor:var(--ds-background);
+  background-color:var(--slide-floor);
+  background-image:radial-gradient(circle,var(--ds-secondary-brand-100) calc(.8 * var(--ds-border-width)),transparent var(--ds-border-width));
+  background-size:1.5rem 1.5rem;
+}
+.folio .folio-tools::before {display:none}
+.folio .folio-tools .chapter-mark {
+  top:var(--ds-space-3);right:var(--gutter);width:3rem;
+  border-radius:50%;box-shadow:none;opacity:1;
+}
+.folio .folio-tools .stage {padding-block:3rem 1rem}
+.folio .folio-tools .folio-kicker {
+  background:var(--night);color:var(--bright-ink);font-family:var(--ds-font-mono);
+  transform:rotate(-2deg);margin-bottom:var(--ds-space-5);
+}
+.folio .folio-tools .folio-kicker::before {
+  content:"";display:inline-block;width:.52em;height:.52em;margin-right:.85em;
+  border:solid var(--ds-secondary-brand-100);border-width:.18em .18em 0 0;transform:rotate(45deg);
+}
+.folio .folio-tools h2 {
+  font:500 clamp(2.5rem,5vw,5rem)/1.03 var(--ds-font-sans);
+  letter-spacing:-.045em;text-wrap:balance;max-width:17ch;
+}
+.folio .folio-tools h2::after {
+  content:"";display:inline-block;width:.38em;height:.84em;vertical-align:-.04em;
+  margin-left:.09em;background:var(--ds-secondary-brand-950);
+}
+.folio .folio-tools .lede {
+  border-inline-start:.25rem solid var(--ds-secondary-brand-100);padding-inline-start:var(--ds-space-4);
+  max-width:52ch;text-align:start;
+}
+.folio .folio-tools .private-note {text-align:center}
+.folio .folio-tools .private-note > * {margin-inline:auto}
+.folio .folio-tools .private-note h2 {font-size:clamp(2.6rem,7vw,7rem);max-width:20ch}
+.folio .folio-tools .art-stage {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.folio .folio-tools .folio-art {
+  transform:rotate(1deg);border:solid .5rem var(--ds-background);
+  box-shadow:.45rem .45rem 0 var(--ds-secondary-brand-100);
+}
+@media (max-width:48rem) and (orientation:portrait), (max-width:36rem) {
+  .folio .folio-tools .art-stage {grid-template-columns:minmax(0,1fr);gap:var(--ds-space-5)}
+  .folio .folio-tools .folio-art img {height:clamp(8rem,26dvh,17rem)}
+  .folio .folio-tools .stage h2 {font-size:clamp(2rem,9vw,4rem)}
+}
+@media (max-height:32rem) {
+  .folio .folio-tools .chapter-mark {display:none}
+  .folio .folio-tools .stage {padding-block:.5rem}
+  .folio .folio-tools .stage h2 {font-size:clamp(1.75rem,4vw,3rem)}
+  .folio .folio-tools .folio-art img {height:46dvh}
+  .folio .folio-tools .folio-kicker {margin-bottom:var(--ds-space-2)}
+}

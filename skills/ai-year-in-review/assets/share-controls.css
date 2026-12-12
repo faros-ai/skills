@@ -1,0 +1,29 @@
+#dialog-content:has(.share-card) {container-type:inline-size}
+.share-actions {display:flex;gap:.75rem;margin-top:1rem}
+.share-actions button {height:2.875rem;gap:.5rem;font-size:1rem;font-weight:600}
+#copy-link {flex:1}
+.share-destinations {display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;margin-top:.75rem}
+.share-destinations a {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;
+  padding:.625rem 0;border-radius:var(--ds-radius-sm);color:var(--night);font-size:clamp(.75rem,3.8cqi,.875rem);
+  font-weight:500;text-decoration:none;
+}
+.share-destinations a:hover {background:var(--ds-accent)}
+.share-destinations svg {height:1.5rem;width:1.5rem}
+.share-fallback {margin-top:.75rem;font-size:.875rem}
+.share-fallback input {
+  width:100%;margin-top:.25rem;border:1px solid var(--rule);border-radius:var(--ds-radius-sm);
+  padding:.5rem;font:inherit;color:var(--night);background:var(--ds-background);
+}
+@media (max-width:375px) {
+  dialog:has(.share-card) {width:calc(100vw - 1.5rem);max-width:none}
+  .dialog-body:has(.share-card) {padding:.75rem}
+  .dialog-body:has(.share-card) h2 {font-size:1.25rem}
+  .share-actions {gap:.4rem}
+  .share-actions button {padding-inline:.75rem}
+}
+@container (max-width:15rem) {
+  .share-destinations {grid-template-columns:repeat(2,1fr)}
+  .share-actions {flex-wrap:wrap;gap:.375rem}
+  .share-actions button {width:100%}
+}

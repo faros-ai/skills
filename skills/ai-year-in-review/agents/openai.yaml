@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Year in Review"
+  short_description: "Make a personal AI yearbook and a shareable card"
+  default_prompt: "Use $ai-year-in-review to make my wrap and show me my AI type."

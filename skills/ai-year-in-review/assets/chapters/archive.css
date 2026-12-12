@@ -1,0 +1,77 @@
+/* A month index beside a stack of punched archive cards. */
+.folio #months {
+  --slide-floor:var(--ds-surface-neutral-100);
+  --chapter-accent:var(--ds-yellow-100);
+  --archive-ink:var(--ds-secondary-brand-950);
+  color:var(--archive-ink);
+}
+.folio #months::before {display:none}
+.folio #months .months-stage > * {min-width:0}
+.folio #months h2 {max-width:10ch;text-wrap:balance}
+.folio #months #month-tabs {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--ds-space-2);
+  max-width:24rem;
+}
+.folio #months #month-tabs button {
+  padding:var(--ds-space-1);
+  min-width:0;
+  min-height:2.75rem;
+  background:var(--ds-base-white);
+  color:var(--archive-ink);
+  border:var(--ds-border-width) solid transparent;
+  border-radius:var(--ds-space-1);
+  font-family:var(--ds-font-mono);
+}
+.folio #months #month-tabs button:hover {background:var(--ds-yellow-100)}
+.folio #months #month-tabs button[aria-pressed="true"] {
+  background:var(--archive-ink);
+  color:var(--ds-base-white);
+  text-decoration:underline;
+  text-underline-offset:.22em;
+}
+.folio #months #month-tabs button:focus-visible {outline:calc(2 * var(--ds-border-width)) solid var(--archive-ink);outline-offset:calc(2 * var(--ds-border-width))}
+.folio #months .month-feature {
+  padding:clamp(1.25rem,3.5vw,3rem);
+  background:var(--ds-base-white);
+  border:0;
+  border-radius:var(--ds-space-1);
+  box-shadow:0 .4rem var(--ds-secondary-brand-100),0 .8rem var(--archive-ink),var(--ds-shadow-card);
+}
+.folio #months .month-feature::before {
+  content:"";
+  display:block;
+  height:.75rem;
+  margin-bottom:var(--ds-space-6);
+  background:radial-gradient(circle,var(--ds-surface-neutral-100) .31rem,transparent .34rem) center / 1.6rem 100% repeat-x;
+}
+.folio #months .micro {
+  color:var(--archive-ink);
+  padding-bottom:var(--ds-space-3);
+  border-bottom:calc(2 * var(--ds-border-width)) solid currentColor;
+  font-variant-numeric:tabular-nums;
+}
+.folio #months .month-feature h3 {margin-top:var(--ds-space-4);text-wrap:balance}
+.folio #months .month-feature p:not(.micro) {color:var(--body-ink);text-wrap:pretty}
+@media (prefers-reduced-motion:no-preference) {
+  .folio #months #month-tabs button {transition:box-shadow var(--motion-content) var(--motion-ease-enter-long)}
+  .folio #months #month-tabs button:hover {box-shadow:var(--ds-shadow-card)}
+}
+@media (orientation:portrait), (max-height:520px) {
+  .folio #months h2 {max-width:none;font-size:clamp(1.65rem,7vw,3rem)}
+  .folio #months #month-tabs {grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--ds-space-1);margin-top:var(--ds-space-3)}
+  .folio #months .month-feature {padding:var(--ds-space-4)}
+  .folio #months .month-feature::before {margin-bottom:var(--ds-space-2)}
+  .folio #months .month-feature h3 {margin-top:var(--ds-space-2)}
+}
+@media (orientation:portrait) {
+  .folio #months .months-stage {grid-template-columns:minmax(0,1fr);gap:var(--ds-space-5)}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .folio #months .months-stage {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ds-space-4)}
+  .folio #months h2 {font-size:clamp(1.4rem,4vw,2rem)}
+  .folio #months .folio-kicker {margin-bottom:var(--ds-space-1)}
+  .folio #months #month-tabs button {min-height:2rem;padding:0;font-size:var(--ds-font-size-xs)}
+  .folio #months .month-feature::before {display:none}
+  .folio #months .micro {padding-bottom:var(--ds-space-1)}
+}

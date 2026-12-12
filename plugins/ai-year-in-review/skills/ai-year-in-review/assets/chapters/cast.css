@@ -1,0 +1,40 @@
+/* One citation under a changing enamel star. All three have equal billing. */
+.folio .folio-cast .awards-stage .story-card {
+  --enamel:var(--ds-blue-200);
+  --body-ink:var(--ds-secondary-brand-100);
+  min-height:0;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  text-align:center;
+  overflow-wrap:anywhere;
+  background:var(--night);
+  color:var(--bright-ink);
+  border:0;
+  border-radius:50% 50% var(--ds-radius-xl) var(--ds-radius-xl) / 5rem 5rem var(--ds-radius-xl) var(--ds-radius-xl);
+  box-shadow:none;
+  padding:2.5rem clamp(1rem,3vw,2.5rem) 2rem;
+}
+.folio .folio-cast .story-card:nth-child(2) {--enamel:var(--ds-green-200)}
+.folio .folio-cast .story-card:nth-child(3) {--enamel:var(--ds-primary-brand-100)}
+.folio .folio-cast .story-card::before {
+  content:"";
+  width:clamp(3rem,9vh,6rem);
+  aspect-ratio:1;
+  background:linear-gradient(115deg,transparent 38%,var(--bright-ink) 39% 45%,transparent 46%),var(--enamel);
+  clip-path:polygon(50% 0,61% 30%,86% 14%,70% 39%,100% 50%,70% 61%,86% 86%,61% 70%,50% 100%,39% 70%,14% 86%,30% 61%,0 50%,30% 39%,14% 14%,39% 30%);
+}
+.folio .folio-cast .story-card .micro {color:var(--enamel);border:0;padding:0}
+.folio .folio-cast .story-card h3 {text-wrap:balance;line-height:1.07}
+.folio .folio-cast .story-card .lede {max-width:42ch;text-wrap:pretty}
+.folio .folio-cast .card-select button {min-width:0;overflow-wrap:anywhere;white-space:normal;border-radius:var(--ds-radius-sm)}
+.folio .folio-cast .card-select button[aria-pressed="true"] {text-decoration:underline;text-underline-offset:.2em}
+.folio .folio-cast .card-select button:focus-visible {outline:calc(3 * var(--ds-border-width)) solid var(--night);outline-offset:calc(2 * var(--ds-border-width))}
+@media (max-width:40rem), (max-height:36rem) {
+  .folio .folio-cast .awards-stage .story-card {
+    padding:1.25rem 1rem 1rem;
+    border-radius:50% 50% 1rem 1rem / 2rem 2rem 1rem 1rem;
+    gap:var(--ds-space-2);
+  }
+  .folio .folio-cast .story-card::before {width:2rem}
+  .folio .folio-cast .card-select button {padding-inline:var(--ds-space-1)}
+}

@@ -1,0 +1,33 @@
+/* Each letter keeps its shape and color across the yearbook, guide and share card. */
+.type-code {
+  display:inline-flex;gap:.07em;color:#0a051d;font-family:Geist,system-ui,sans-serif;
+  font-weight:750;line-height:1;letter-spacing:-.045em;
+}
+.type-code span {display:grid;place-items:center;width:1.3em;height:1.3em}
+.type-code [data-letter="P"] {border-radius:50%;background:#f7df8d}
+.type-code [data-letter="F"] {border-radius:0 50%;background:#f5befd}
+.type-code [data-letter="D"] {border-radius:0 50% 50% 0;background:#bdefcc}
+.type-code [data-letter="I"] {border-radius:50% 50% 0 0;background:#c1cefc}
+.type-code [data-letter="C"] {border-radius:50% 0 0 50%;background:#f7df8d}
+.type-code [data-letter="R"] {border-radius:50% 0;background:#f5befd}
+.type-code [data-letter="S"] {border-radius:50%;background:#bdefcc}
+.type-code [data-letter="B"] {border-radius:0 0 50% 50%;background:#c1cefc}
+.type-guide,.type-rules {font-size:.95rem;line-height:1.4;color:#211d36}
+.type-guide .type-code {font-size:1.1rem}
+.type-guide details {border-bottom:1px solid #d0cfd5;padding-block:.25rem}
+.type-guide details[open] {padding-block-end:1rem}
+.type-guide summary,.type-rules summary {
+  display:flex;align-items:center;gap:.8rem;min-height:2.75rem;cursor:pointer;list-style:none;
+}
+.type-guide summary::-webkit-details-marker,.type-rules summary::-webkit-details-marker {display:none}
+.type-guide summary:hover,.type-rules summary:hover {color:#bf2733}
+.type-guide summary::after,.type-rules summary::after {content:'+';margin-left:auto;font-size:1.25rem}
+.type-guide details[open]>summary::after,.type-rules[open]>summary::after {content:'−'}
+.type-guide b {font-size:.875rem;font-weight:600}
+.type-guide p,.type-rules p {margin:.4rem 0 0}
+.type-rules ol {margin:.35rem 0;padding-left:1.4rem}
+.type-rules li {margin-bottom:.5rem}
+@media(max-width:450px) {
+  .type-guide summary {gap:.5rem;font-size:.875rem}
+  .type-guide .type-code {font-size:.94rem}
+}

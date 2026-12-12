@@ -1,0 +1,69 @@
+/* Dated file cards. The exposed sheets correspond to actual alternatives. */
+.folio .folio-moves .story-carousel {
+  --slip:var(--ds-space-3);
+  padding-top:calc(2 * var(--slip));
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--ds-space-4);
+}
+.folio .folio-moves .cards-window::before,
+.folio .folio-moves .cards-window::after {
+  content:none;
+  inset:0 4% 8%;
+  background:var(--ds-green-200);
+  transform:translateY(calc(-2 * var(--slip))) skewY(-1deg);
+  pointer-events:none;
+}
+.folio .folio-moves .cards-window:has(> :nth-child(3))::before {content:""}
+.folio .folio-moves .cards-window:has(> :nth-child(2))::after {
+  content:"";
+  inset-inline:2%;
+  background:var(--ds-secondary-brand-950);
+  transform:translateY(calc(-1 * var(--slip))) skewY(1deg);
+}
+.folio .folio-moves .moves-stage .story-card:nth-child(n) {
+  min-height:clamp(14rem,35vh,22rem);
+  padding:clamp(1.25rem,3vw,2.75rem);
+  grid-template-columns:minmax(0,1fr);
+  overflow-wrap:anywhere;
+  border-top:.35rem solid var(--ds-primary-brand-600);
+}
+.folio .folio-moves .story-card .micro {
+  font-family:var(--ds-font-mono);
+  padding-bottom:var(--ds-space-3);
+  border-bottom:var(--ds-border-width) dashed currentColor;
+}
+.folio .folio-moves .story-card h3 {
+  font-size:clamp(1.65rem,3.2vw,3.25rem);
+  line-height:1.06;
+  text-wrap:balance;
+}
+.folio .folio-moves .card-select button {
+  min-width:0;
+  overflow-wrap:anywhere;
+  border-radius:var(--ds-radius-sm);
+  transition:background-color var(--motion-feedback) var(--motion-ease-move);
+}
+.folio .folio-moves .card-select button[aria-pressed=true] {
+  box-shadow:inset 0 -.22rem var(--ds-green-200);
+}
+.folio .folio-moves .card-select button:focus-visible {
+  outline:calc(2 * var(--ds-border-width)) solid var(--ds-secondary-brand-950);
+  outline-offset:calc(2 * var(--ds-border-width));
+}
+@media (max-width:48rem), (orientation:portrait) {
+  .folio .folio-moves .moves-stage {grid-template-columns:minmax(0,1fr);gap:var(--ds-space-4)}
+  .folio .folio-moves .moves-stage h2 {font-size:clamp(2rem,7vw,3.5rem)}
+  .folio .folio-moves .card-footer {flex-wrap:wrap;gap:var(--ds-space-2)}
+  .folio .folio-moves .card-select {flex-basis:18rem}
+  .folio .folio-moves .card-position {margin-inline-start:auto}
+}
+@media (max-height:34rem), (max-width:30rem) {
+  .folio .folio-moves .story-carousel {--slip:var(--ds-space-2);gap:var(--ds-space-2)}
+  .folio .folio-moves .moves-stage .story-card:nth-child(n) {min-height:0;padding:var(--ds-space-4);gap:var(--ds-space-2)}
+  .folio .folio-moves .story-card h3 {font-size:1.5rem}
+  .folio .folio-moves .moves-stage h2 {font-size:2rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  .folio .folio-moves .card-select button {transition:none}
+  .folio .folio-moves .story-card:not([hidden]) {animation:none}
+}
