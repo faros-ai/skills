@@ -2,7 +2,7 @@
 
 # Make your wrap
 
-Paste this into **Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI or Antigravity** on the computer where you use it.
+Paste this into **Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI or Antigravity** on the computer with your sessions.
 
 ```text
 Install the Year in Review skill from
@@ -16,13 +16,13 @@ Your agent picks the right package for macOS, Windows or Linux. It may ask for p
 
 Your **private yearbook** tells the story of what you built, month by month. See which projects you kept coming back to. With enough activity, you’ll also get a four-letter code for one of 16 AI types.
 
-Your **share card** sums up the year in one image, with a caption and a link you can send to friends. Here's an example from Riley's fictional year.
+Your **share card** shows your session, prompt and active day counts, plus your title and AI type if available. You get an image, a caption and a link. Here’s Riley’s fictional example.
 
 [![Riley's share card. FICS, The Craftsperson. 250 sessions, 3,441 prompts and 238 active days.](docs/sample-card.png)](docs/sample-card.png)
 
-[Download Riley's sample yearbook (HTML)](https://github.com/faros-ai/skills/raw/refs/heads/main/docs/demo.html)
+[Open Riley’s sample yearbook](https://faros-ai.github.io/skills/demo.html) · [Try the install page](https://faros-ai.github.io/skills/#install)
 
-**The full yearbook stays on your computer.** Anyone with the link can read the card. If you ask your agent to write stories, it may send selected session excerpts to its model provider.
+**The full yearbook stays on your computer.** If you ask your agent to write stories, it may send selected session excerpts to its model provider. Preview your card before sharing. Anyone with the link can read it.
 
 ## Skill catalog
 
@@ -58,10 +58,10 @@ Start a new session and ask your agent to **make my AI year in review**.
 
 ## Updates
 
-If you installed with the prompt, ask your agent to **check for a Year in Review update**. The skill also checks for a new version at most once a week when you use it. The check sends no session data. You choose when to upgrade.
+Ask your agent to **check for a Year in Review update**. When you use the skill, it also reads a public version file on GitHub at most once a week. That check sends no session data. Set `FAROS_YEAR_REVIEW_UPDATE_CHECK=0` to turn it off.
 
 <details>
-<summary>Plugin updates and version checks</summary>
+<summary>Plugin updates</summary>
 
 **Codex**
 
@@ -78,8 +78,6 @@ claude plugin update ai-year-in-review@faros-public
 ```
 
 You can also enable automatic updates under `/plugin` → Marketplaces in Claude Code. Start a new session after updating a plugin.
-
-For a direct installation, set `FAROS_YEAR_REVIEW_UPDATE_CHECK=0` to turn off weekly checks.
 
 </details>
 

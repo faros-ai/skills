@@ -54,7 +54,8 @@
     .install {grid-template-columns: 1fr 1.65fr;padding-block:clamp(44px,5vw,76px)}
     #install {background:var(--surface)}
     .note {margin-top:18px;max-width:44ch}
-    .command {display:flex;gap:24px;align-items:center}
+    .command {display:flex;gap:24px;align-items:center;position:relative}
+    #copy-status {position:absolute;top:calc(100% + 6px);right:0;font-size:15px}
     code {font:16px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;min-width:0}
     .primary {text-decoration:none;display:inline-block;margin-top:32px}
     button,.primary {background:var(--accent);color:white;border:0;border-radius:40px;font:inherit;font-weight:600;
@@ -65,6 +66,7 @@
     button:focus-visible,.primary:focus-visible {outline-color:var(--ink)}
     @media(max-width:960px) {
       .command {flex-direction:column;align-items:start;gap:18px}
+      #copy-status {left:0}
       .hero,.install {grid-template-columns:1fr 1.22fr}
       h1 {font-size:6.4vw}
     }
@@ -122,9 +124,9 @@
       </div>
       <a class="example" href="demo.html">
         <div class="album">
-          <img src="faros-skills.png" width="1280" height="640" alt="AI Year in Review. A sample of Riley’s prompts by month.">
-          <img src="museum-check-in.webp" width="1200" height="900" alt="Riley’s museum check-in project">
-          <img src="miniature-museum-route.webp" width="1200" height="900" alt="A model of the route through the museum">
+          <img src="faros-skills.png" width="1280" height="640" alt="">
+          <img src="museum-check-in.webp" width="1200" height="900" alt="">
+          <img src="miniature-museum-route.webp" width="1200" height="900" alt="">
         </div>
         <span>Open Riley’s fictional yearbook →</span>
       </a>
@@ -137,7 +139,8 @@
         </div>
         <div class="command">
           <code id="cmd">Install the Year in Review skill from https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review and make my wrap.</code>
-          <button id="copy" type="button" aria-live="polite" hidden>Copy prompt</button>
+          <button id="copy" type="button" hidden>Copy prompt</button>
+          <span id="copy-status" role="status"></span>
         </div>
       </div>
     </section>
@@ -146,7 +149,8 @@
       <div>
         <h2>Meet your AI type</h2>
         <p>In the sample, Riley refines an idea over several turns. That’s <strong>The Craftsperson</strong>, one of 16 AI types.</p>
-        <p>Your yearbook stays on your computer. You can share a separate link to your card. Anyone with the link can see it.</p>
+        <p>Your yearbook stays on your computer. If you ask your agent to write stories, it may send selected session excerpts to its model provider.</p>
+        <p>Preview your card before sharing. Anyone with the link can see it.</p>
         <a class="open" href="share.html#v=1&amp;year=2026&amp;type=FICS&amp;sessions=250&amp;prompts=3441&amp;days=238">See Riley’s sample card →</a>
       </div>
     </section>
@@ -154,19 +158,23 @@
   <script>
     const button = document.getElementById('copy');
     const promptText = document.getElementById('cmd');
+    const feedback = document.getElementById('copy-status');
+    let reset;
     button.hidden = false;
     button.onclick = async () => {
       try {
         await navigator.clipboard.writeText(promptText.textContent);
-        button.textContent = 'Copied';
+        feedback.textContent = 'Prompt copied';
       } catch {
         const range = document.createRange();
         range.selectNodeContents(promptText);
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        button.textContent = 'Selected';
+        feedback.textContent = 'Use Copy, Ctrl+C or ⌘C';
       }
+      clearTimeout(reset);
+      reset = setTimeout(() => { feedback.textContent = ''; }, 5000);
     };
   </script>
 </body>
