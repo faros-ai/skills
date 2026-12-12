@@ -1,49 +1,90 @@
-# Faros skills
+[![Faros Skills · AI Year in Review. Turn your coding sessions into a private yearbook.](docs/faros-skills.png)](#make-your-wrap)
 
-## Make your AI year in review
+# Make your wrap
 
-Paste this into Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI or Antigravity on the computer with your sessions.
+Paste this into **Codex, Claude Code, Cursor, GitHub Copilot, Gemini CLI or Antigravity** on the computer where you use it.
 
-> Install the Year in Review skill from https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review and make my wrap.
+```text
+Install the Year in Review skill from
+https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review
+and make my wrap.
+```
 
-The first run downloads a verified package for your platform. Your agent may ask for permission to install files and run the skill. No GitHub account is required.
+Your agent picks the right package for macOS, Windows or Linux. It may ask for permission to install and run the skill. The public install works without a GitHub account.
 
-[See a fictional yearbook](https://faros-ai.github.io/skills/demo.html) · [Make your wrap](https://faros-ai.github.io/skills/)
+## What you get
 
-The yearbook stays on your computer. Anyone with a share link can read the information on the card. Preview it before sharing. If you request written stories, the agent may send selected excerpts to its model provider.
+Your **private yearbook** tells the story of what you built, month by month. See which projects you kept coming back to. With enough activity, you’ll also get a four-letter code for one of 16 AI types.
 
-## Browse the catalog
+Your **share card** sums up the year in one image, with a caption and a link you can send to friends. Here's an example from Riley's fictional year.
 
-### [AI Year in Review](skills/ai-year-in-review) · 1.0.0
+[![Riley's share card. FICS, The Craftsperson. 250 sessions, 3,441 prompts and 238 active days.](docs/sample-card.png)](docs/sample-card.png)
 
-Turn your AI sessions into a private yearbook, discover your AI type and share a card with your stats.
+[Download Riley's sample yearbook (HTML)](https://github.com/faros-ai/skills/raw/refs/heads/main/docs/demo.html)
 
-> Install the skill from https://github.com/faros-ai/skills/tree/main/skills/ai-year-in-review and run it. Make my AI year in review.
+**The full yearbook stays on your computer.** Anyone with the link can read the card. If you ask your agent to write stories, it may send selected session excerpts to its model provider.
 
-Plugin ID `ai-year-in-review@faros-public`
+## Skill catalog
+
+| Skill | Version | Plugin ID |
+| --- | --- | --- |
+| [AI Year in Review](plugins/ai-year-in-review) | 1.0.0 | `ai-year-in-review@faros-public` |
 
 ## Optional marketplace install
 
-Use this route if you prefer to manage plugins in your agent. Choose one install method per skill. Adding the marketplace lets you browse before you install anything.
+Already used the prompt above? You're all set. If you prefer to manage plugins through your agent, choose one of the options below.
 
-### Codex
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```sh
 codex plugin marketplace add https://github.com/faros-ai/skills.git
 codex plugin add ai-year-in-review@faros-public
 ```
 
-### Claude Code
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```sh
 claude plugin marketplace add https://github.com/faros-ai/skills.git
 claude plugin install ai-year-in-review@faros-public
 ```
 
-Start a new session and ask for your wrap. To use another skill, substitute its plugin ID in the second command.
+</details>
+
+Start a new session and ask your agent to **make my AI year in review**.
 
 ## Updates
 
-For a direct install, ask your agent to check for a Year in Review update. When you use the skill it also checks a public version file on GitHub at most once a week. It sends no session data. You decide whether to upgrade. Set `FAROS_YEAR_REVIEW_UPDATE_CHECK=0` to disable automatic checks.
+If you installed with the prompt, ask your agent to **check for a Year in Review update**. The skill also checks for a new version at most once a week when you use it. The check sends no session data. You choose when to upgrade.
 
-For a marketplace install, your agent manages plugin versions. To refresh manually in Codex, run `codex plugin marketplace upgrade faros-public` and then `codex plugin add ai-year-in-review@faros-public`. In Claude Code, run `claude plugin marketplace update faros-public` and then `claude plugin update ai-year-in-review@faros-public`. You can turn on automatic updates under `/plugin` → Marketplaces in Claude Code. Start a new session after an update.
+<details>
+<summary>Plugin updates and version checks</summary>
+
+**Codex**
+
+```sh
+codex plugin marketplace upgrade faros-public
+codex plugin add ai-year-in-review@faros-public
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace update faros-public
+claude plugin update ai-year-in-review@faros-public
+```
+
+You can also enable automatic updates under `/plugin` → Marketplaces in Claude Code. Start a new session after updating a plugin.
+
+For a direct installation, set `FAROS_YEAR_REVIEW_UPDATE_CHECK=0` to turn off weekly checks.
+
+</details>
+
+## Feedback
+
+[Report an issue](https://github.com/faros-ai/skills/issues/new) with your agent, operating system and what went wrong. Keep transcripts, private yearbooks and personal details out of public reports.
+
+[Faros AI](https://www.faros.ai/) · [Release notes](https://github.com/faros-ai/skills/releases)
