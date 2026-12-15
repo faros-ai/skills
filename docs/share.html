@@ -249,6 +249,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #meet-types { background: var(--paper); padding: 0 6cqi; }
     #meet-types > summary { cursor: pointer; font-weight: 550; padding: 16px 0; }
     #meet-types[open] { padding-bottom: 24px; }
+    #upgrade { padding: 0 6cqi 20px; background: var(--paper); }
+    #copy-type {
+      color: var(--accent);
+      font: inherit;
+      font-weight: 600;
+      background: none;
+      border: 0;
+      padding: 10px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    #manual-link { width: 100%; padding: 8px; font: inherit; }
     .make-wrap {
       display: flex;
       align-items: center;
@@ -272,7 +285,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .share-card header, h1, dt, dd, .make-wrap { animation: settle .32s ease-out both; }
       h1 { animation-delay: .04s; }
       dt, dd { animation-delay: .09s; }
-      .make-wrap { animation-delay: .13s; }
+      #upgrade { padding: 0 6cqi 20px; background: var(--paper); }
+    #copy-type {
+      color: var(--accent);
+      font: inherit;
+      font-weight: 600;
+      background: none;
+      border: 0;
+      padding: 10px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    #manual-link { width: 100%; padding: 8px; font: inherit; }
+    .make-wrap { animation-delay: .13s; }
       .make-wrap span { transition: transform .2s ease-out; }
       .make-wrap:hover span { transform: translateX(5px); }
     }
@@ -302,6 +328,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </div>
 
+    <div id="upgrade" hidden>
+      <button type="button" id="copy-type" aria-live="polite">Copy link with type preview</button>
+      <input id="manual-link" aria-label="Link with type preview" readonly hidden>
+    </div>
     <a class="make-wrap" href="./index.html#install">Make my own wrap <span aria-hidden="true">→</span></a>
     <details id="meet-types" hidden>
       <summary>Meet all 16 AI types</summary>
@@ -439,22 +469,24 @@ function typeDirectory(current) {
   return guide;
 }
 
-function renderShareCard(root, fragment) {
+function renderShareCard(root, fragment, pageType = '') {
   const byId = id => root.querySelector('#' + id);
   const fields = new URLSearchParams(fragment.slice(1));
   const year = fields.get('year') ?? '';
   const title = fields.get('title') ?? '';
-  const code = fields.get('type') ?? '';
+  const code = pageType || fields.get('type') || '';
   const keys = ['sessions', 'prompts', 'days'];
   const counts = keys.map(key => fields.get(key) ?? '');
   const valid = fields.get('v') === '1'
+    && (!pageType || !fields.has('type') || fields.get('type') === pageType)
     && /^[1-9]\d{0,3}$/.test(year)
     && counts.every(count => /^(0|[1-9]\d*)$/.test(count))
     && (!title || (title.trim() !== '' && Array.from(title).length <= 105 && !/\p{C}/u.test(title)));
 
   byId('year').textContent = valid ? year : '';
   byId('year').hidden = !valid;
-  const profile = valid && Object.hasOwn(aiTypes.types, code) ? aiTypes.types[code] : null;
+  // A platform can open just the type page. Never invent numbers for a missing or mismatched fragment.
+  const profile = (valid || pageType) && Object.hasOwn(aiTypes.types, code) ? aiTypes.types[code] : null;
   const badge = byId('share-code');
   badge.hidden = !profile;
   badge.textContent = '';
@@ -464,22 +496,53 @@ function renderShareCard(root, fragment) {
   byId('share-traits').textContent = profile ? typeTraits(code) : '';
   byId('share-description').textContent = profile?.description ?? '';
   byId('share-description').hidden = !profile;
-  byId('share-promotion').hidden = !profile || !title;
-  byId('share-promotion').textContent = profile && title ? '“' + title + '”' : '';
-  byId('empty').hidden = valid;
+  const promotion = valid && profile && title;
+  byId('share-promotion').hidden = !promotion;
+  byId('share-promotion').textContent = promotion ? '“' + title + '”' : '';
+  byId('empty').hidden = valid || !!profile;
   byId('stats').hidden = !valid;
   const numbers = new Intl.NumberFormat('en-US');
   keys.forEach((key, index) => {
     byId(key).textContent = valid ? numbers.format(BigInt(counts[index])) : '';
   });
-  if (!valid) return;
+  if (!valid) return profile ? {code} : undefined;
   const totals = ['session', 'prompt', 'active day'].map((unit, i) =>
     byId(keys[i]).textContent + ' ' + unit + (counts[i] === '1' ? '' : 's'));
   return { year, title, totals: totals.join(' · '), code: profile ? code : '', typeName: profile?.name };
 }
 
+    const pageType = '';
+    const upgrade = document.querySelector('#upgrade');
+    const copy = document.querySelector('#copy-type');
+    const manual = document.querySelector('#manual-link');
     function renderShare() {
-      const card = renderShareCard(document, location.hash);
+      const card = renderShareCard(document, location.hash, pageType);
+      upgrade.hidden = !!pageType || !card?.code;
+      copy.textContent = 'Copy link with type preview';
+      manual.hidden = true;
+      manual.value = '';
+      copy.onclick = null;
+      if (!upgrade.hidden) {
+        const original = location.hash;
+        const fields = new URLSearchParams(original.slice(1));
+        const visible = new URLSearchParams();
+        for (const key of ['v', 'year', 'title', 'type', 'sessions', 'prompts', 'days']) {
+          if (fields.has(key)) visible.set(key, fields.get(key));
+        }
+        const link = new URL('share-' + card.code + '.html#' + visible, location.href).href;
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(link);
+            if (location.hash === original) copy.textContent = 'Link copied';
+          } catch {
+            if (location.hash !== original) return;
+            manual.value = link;
+            manual.hidden = false;
+            manual.focus();
+            manual.select();
+          }
+        };
+      }
       const guide = document.querySelector('#meet-types');
       guide.open = false;
       guide.hidden = !card?.code;
