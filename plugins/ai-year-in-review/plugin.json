@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-year-in-review",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Turn your AI sessions into a private yearbook, discover your AI type and share a card with your stats.",
   "author": {
     "name": "Faros AI"

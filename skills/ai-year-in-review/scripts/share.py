@@ -70,9 +70,18 @@ def share_fields(inventory, takeaway):
 def share_page_url(
     install_url: str, year: int, stats: list[int], title: str | None, profile: AIType | None = None
 ) -> str:
-    """Give crawlers the public type. Keep the year, title and totals in the fragment."""
+    """Generate a public card URL locally, without making a request."""
     site = urlsplit(install_url)
     path = site.path.rstrip('/')
+    if (site.scheme, site.netloc, path) == ('https', 'faros-ai.github.io', '/skills') and all(
+        0 <= n < 10**16 for n in stats
+    ):
+        code = profile.code if profile else 'all'
+        numbers = '/'.join(str(n) for n in stats)
+        # Match URLSearchParams on the hosted card, including spaces, stars and tildes.
+        query = urlencode({'title': title}, safe='*').replace('~', '%7E') if title else ''
+        return urlunsplit(('https', 'htmler.faros.ai', f'/wrap/{year}/{code}/{numbers}', query, ''))
+    # A self-hosted site must not send card data to Faros.
     if path.endswith('.html'):
         path = path.rsplit('/', 1)[0]
     fields = {'v': '1', 'year': str(year)}
@@ -80,7 +89,6 @@ def share_page_url(
         fields['title'] = title
     page = 'share.html'
     if profile:
-        # The offline yearbook reads only the fragment, as do existing share pages.
         fields['type'] = profile.code
         page = f'share-{profile.code}.html'
     # End with a number so chat apps cannot trim punctuation from the title.
@@ -105,7 +113,7 @@ def promotion_title(editorial):
     if not isinstance(title, str) or not title.strip() or len(title) > limit:
         raise ValueError(f'Unofficial promotion title needs text of at most {limit} characters')
     # Leave the entire title private if the public page cannot accept it.
-    if any(unicodedata.category(char).startswith('C') for char in title):
+    if '\ufffd' in title or any(unicodedata.category(char).startswith('C') for char in title):
         return None
     result = ' '.join(title.replace('|', ' ').split())
     return result or None

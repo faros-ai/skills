@@ -22,13 +22,13 @@ Your **share card** shows your session, prompt and active day counts, plus your 
 
 [Open Riley’s sample yearbook](https://faros-ai.github.io/skills/demo.html) · [Try the install page](https://faros-ai.github.io/skills/#install)
 
-**The full yearbook stays on your computer.** If you ask your agent to write stories, it may send selected session excerpts to its model provider. Preview your card before sharing. Anyone with the link can read it.
+**The full yearbook stays on your computer.** If you ask your agent to write stories, it may send selected session excerpts to its model provider. Preview your card before sharing. Opening the link or fetching its preview sends the visible year, type, counts and optional title to Faros to render the card. Anyone with the link can read it.
 
 ## Skill catalog
 
 | Skill | Version | Plugin ID |
 | --- | --- | --- |
-| [AI Year in Review](plugins/ai-year-in-review) | 1.0.1 | `ai-year-in-review@faros-public` |
+| [AI Year in Review](plugins/ai-year-in-review) | 1.0.2 | `ai-year-in-review@faros-public` |
 
 ## Optional marketplace install
 

@@ -1,6 +1,7 @@
 #dialog-content:has(.share-card) {container-type:inline-size}
 .share-actions {display:flex;gap:.75rem;margin-top:1rem}
-.share-actions button {height:2.875rem;gap:.5rem;font-size:1rem;font-weight:600}
+.share-actions :is(button,a) {height:2.875rem;gap:.5rem;font-size:1rem;font-weight:600;text-decoration:none}
+.share-actions {flex-wrap:wrap}
 #copy-link {flex:1}
 .share-destinations {display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;margin-top:.75rem}
 .share-destinations a {

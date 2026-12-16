@@ -10,7 +10,7 @@ function renderShareCard(root, fragment, pageType = '') {
     && (!pageType || !fields.has('type') || fields.get('type') === pageType)
     && /^[1-9]\d{0,3}$/.test(year)
     && counts.every(count => /^(0|[1-9]\d*)$/.test(count))
-    && (!title || (title.trim() !== '' && Array.from(title).length <= 105 && !/\p{C}/u.test(title)));
+    && (!title || (title.trim() !== '' && Array.from(title).length <= 105 && !/[\p{C}\uFFFD]/u.test(title)));
 
   byId('year').textContent = valid ? year : '';
   byId('year').hidden = !valid;

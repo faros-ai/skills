@@ -18,12 +18,25 @@ function shareOptions(url, { year, title, totals, code, typeName }) {
   };
 }
 
+// The private yearbook can preview a public URL without loading it or sending any data.
+function shareFragment(url) {
+  const parsed = new URL(url);
+  if (parsed.hash) return parsed.hash;
+  const [, route, year, code, sessions, prompts, days] = parsed.pathname.split('/');
+  if (parsed.origin !== 'https://htmler.faros.ai' || route !== 'wrap') return '';
+  const fields = new URLSearchParams({v: '1', year, sessions, prompts, days});
+  if (code !== 'all') fields.set('type', code);
+  if (parsed.searchParams.has('title')) fields.set('title', parsed.searchParams.get('title'));
+  return '#' + fields;
+}
+
 function openShare() {
   const url = data.shareUrl;
   const preview = document.querySelector('#share-preview').content.cloneNode(true);
-  const card = renderShareCard(preview, new URL(url).hash);
+  const card = renderShareCard(preview, shareFragment(url));
   if (card) {
     const { destinations, device } = shareOptions(url, card);
+    preview.querySelector('#open-card').href = url;
     for (const link of preview.querySelectorAll('[data-share]')) {
       link.href = destinations[link.dataset.share];
     }
