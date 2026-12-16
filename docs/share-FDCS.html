@@ -359,7 +359,7 @@ const aiTypes = {
     "F": "Focused", "P": "Parallel",
     "D": "Direct", "I": "Iterative",
     "C": "Contained", "R": "Returning",
-    "S": "Steady", "B": "Burst"
+    "S": "Steady", "B": "Bursty"
   },
   "types": {
     "FDCS": {
@@ -457,7 +457,7 @@ function typeRules() {
     'Parallel if you started two or more chats on at least half the days you opened new chats. Otherwise, Focused.',
     'Iterative if at least half your chats had four or more prompts. Otherwise, Direct.',
     'Returning if at least one in five chats spanned multiple days. Otherwise, Contained.',
-    'Burst if your busiest fifth of active days, rounded up, held at least half your prompts. Otherwise, Steady.',
+    'Bursty if your busiest fifth of active days, rounded up, held at least half your prompts. Otherwise, Steady.',
   ]) list.append(typeElement('li', line));
   rules.append(list, typeElement('p', 'It takes 10 chats started across at least 5 days to get a code. Your type describes the history in this wrap and can change next year.'));
   return rules;
