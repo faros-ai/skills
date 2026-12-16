@@ -329,8 +329,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 
     <div id="upgrade" hidden>
-      <button type="button" id="copy-type" aria-live="polite">Copy link with type preview</button>
-      <input id="manual-link" aria-label="Link with type preview" readonly hidden>
+      <button type="button" id="copy-type" aria-live="polite">Copy link</button>
+      <input id="manual-link" aria-label="Share link" readonly hidden>
     </div>
     <a class="make-wrap" href="./index.html#install">Make my own wrap <span aria-hidden="true">→</span></a>
     <details id="meet-types" hidden>
@@ -518,7 +518,7 @@ function renderShareCard(root, fragment, pageType = '') {
     function renderShare() {
       const card = renderShareCard(document, location.hash, pageType);
       upgrade.hidden = !!pageType || !card?.code;
-      copy.textContent = 'Copy link with type preview';
+      copy.textContent = 'Copy link';
       manual.hidden = true;
       manual.value = '';
       copy.onclick = null;
