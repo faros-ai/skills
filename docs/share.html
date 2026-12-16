@@ -531,6 +531,8 @@ const entry = new URL(location.href);
 entry.hash = '';
 const entryTitle = document.title;
 const hosted = document.body?.dataset?.wrap;
+const legacyPage = !hosted && entry.origin === 'https://faros-ai.github.io'
+  && entry.pathname === '/skills/share' + (pageType ? '-' + pageType : '') + '.html';
 const actions = document.querySelector('#upgrade');
 const copy = document.querySelector('#copy-type');
 const imageCopy = document.querySelector('#copy-card');
@@ -552,7 +554,7 @@ function destinations(card, hash) {
   const page = card.code ? 'share-' + card.code + '.html' : 'share.html';
   const address = new URL(page + '#' + visible, entry).href;
   // Keep personal fields on the chosen host in self-hosted copies.
-  if (!hosted && entry.origin !== 'https://faros-ai.github.io') {
+  if (!hosted && !legacyPage) {
     return { address, link: address };
   }
   const counts = ['sessions', 'prompts', 'days'].map(key => fields.get(key));
@@ -641,7 +643,7 @@ function renderShare() {
   if (!pageType && !hosted) {
     const address = target && card.code ? target.address : entry.href + location.hash;
     document.title = card?.code ? card.typeName + ' (' + card.code + ') · AI Year in Review' : entryTitle;
-    if (address !== location.href) {
+    if (!legacyPage && address !== location.href) {
       try {
         history.replaceState(history.state, '', address);
       } catch {
@@ -656,6 +658,15 @@ function renderShare() {
   const list = document.querySelector('#type-directory');
   list.textContent = '';
   if (card?.code) list.append(typeDirectory(card.code));
+
+  // Replace the history entry so Back skips the old link. Only forward validated card fields.
+  if (legacyPage && target) {
+    try {
+      location.replace(target.link);
+    } catch {
+      // A restricted WebView can still use the rendered card and its share buttons.
+    }
+  }
 }
 
 renderShare();
