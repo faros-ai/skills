@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'self' https://htmler.faros.ai; base-uri 'none'; form-action 'none'">
   <title>The Director (PIRB) · AI Year in Review</title>
   <meta name="description" content="You work in intense stretches, moving between new threads and old ones for another take, then another.">
   <meta property="og:type" content="website">
@@ -272,10 +272,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       text-decoration: none;
       cursor: pointer;
     }
-    #upgrade #copy-type { color: white; background: var(--accent); border-color: transparent; }
-    #upgrade #copy-type:hover { background: #982632; }
+    #upgrade #copy-card { color: white; background: var(--accent); border-color: transparent; }
+    #upgrade #copy-card:hover { background: #982632; }
     #upgrade a:hover { border-color: currentColor; }
     #upgrade svg { width: 1.15em; height: 1.15em; }
+    #card-status { width: 100%; margin: 0; font-size: 14px; }
     #manual-link { width: 100%; min-width: 0; padding: 8px; font: inherit; }
     .make-wrap {
       display: flex;
@@ -331,6 +332,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 
     <div id="upgrade" role="group" aria-label="Share" hidden>
+      <button type="button" id="copy-card" aria-live="polite">Copy card</button>
+      <button type="button" id="save-card">Save PNG</button>
       <button type="button" id="copy-type" aria-live="polite">Copy link</button>
       <a id="share-linkedin" aria-label="Share on LinkedIn" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 8v9h3v-9Zm1.5-5.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 1 0 0-3.4ZM10 10v9h3v-4.8c0-2.6 3.3-2.8 3.3 0V19h3v-5.4c0-4.9-4.8-4.7-6.4-2.5V10Z"/></svg>
@@ -340,6 +343,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h6.1L13 8.6 18.8 2h2.1L14 9.9 22.5 22h-6.2l-5.5-7.6L4.1 22H2l7.8-8.9L2 2Zm3 1.6 12.1 16.8h2.4L7.3 3.6Z" fill-rule="evenodd"/></svg>
         Post
       </a>
+      <p id="card-status" role="status" hidden></p>
       <input id="manual-link" aria-label="Share link" readonly hidden>
     </div>
     <a class="make-wrap" href="./index.html#install">Make my own wrap <span aria-hidden="true">→</span></a>
@@ -491,7 +495,7 @@ function renderShareCard(root, fragment, pageType = '') {
     && (!pageType || !fields.has('type') || fields.get('type') === pageType)
     && /^[1-9]\d{0,3}$/.test(year)
     && counts.every(count => /^(0|[1-9]\d*)$/.test(count))
-    && (!title || (title.trim() !== '' && Array.from(title).length <= 105 && !/\p{C}/u.test(title)));
+    && (!title || (title.trim() !== '' && Array.from(title).length <= 105 && !/[\p{C}\uFFFD]/u.test(title)));
 
   byId('year').textContent = valid ? year : '';
   byId('year').hidden = !valid;
@@ -521,75 +525,142 @@ function renderShareCard(root, fragment, pageType = '') {
   return { year, title, totals: totals.join(' · '), code: profile ? code : '', typeName: profile?.name };
 }
 
-    const pageType = 'PIRB';
-    const entry = new URL(location.href);
-    entry.hash = '';
-    const entryTitle = document.title;
-    const actions = document.querySelector('#upgrade');
-    const copy = document.querySelector('#copy-type');
-    const linkedin = document.querySelector('#share-linkedin');
-    const x = document.querySelector('#share-x');
-    const manual = document.querySelector('#manual-link');
+// Only the fields on the card participate. The private yearbook never enters this page.
+const pageType = 'PIRB';
+const entry = new URL(location.href);
+entry.hash = '';
+const entryTitle = document.title;
+const hosted = document.body?.dataset?.wrap;
+const actions = document.querySelector('#upgrade');
+const copy = document.querySelector('#copy-type');
+const imageCopy = document.querySelector('#copy-card');
+const save = document.querySelector('#save-card');
+const statusText = document.querySelector('#card-status');
+const linkedin = document.querySelector('#share-linkedin');
+const x = document.querySelector('#share-x');
+const manual = document.querySelector('#manual-link');
+let revision = 0;
 
-    function shareLink(card) {
-      if (!card?.code || !card.year || !['http:', 'https:'].includes(entry.protocol)) return '';
-      const fields = new URLSearchParams(location.hash.slice(1));
-      const visible = new URLSearchParams();
-      for (const key of ['v', 'year', 'title', 'type', 'sessions', 'prompts', 'days']) {
-        if (fields.has(key)) visible.set(key, fields.get(key));
-      }
-      return new URL('share-' + card.code + '.html#' + visible, entry).href;
-    }
+function destinations(card, hash) {
+  if (!card?.year || !['http:', 'https:'].includes(entry.protocol)) return null;
+  const fields = new URLSearchParams(hash.slice(1));
+  if (fields.has('type') && !card.code) return null;
+  const visible = new URLSearchParams();
+  for (const key of ['v', 'year', 'title', 'type', 'sessions', 'prompts', 'days']) {
+    if (fields.has(key)) visible.set(key, fields.get(key));
+  }
+  const page = card.code ? 'share-' + card.code + '.html' : 'share.html';
+  const address = new URL(page + '#' + visible, entry).href;
+  // Keep personal fields on the chosen host in self-hosted copies.
+  if (!hosted && entry.origin !== 'https://faros-ai.github.io') {
+    return { address, link: address };
+  }
+  const counts = ['sessions', 'prompts', 'days'].map(key => fields.get(key));
+  if (counts.some(value => value.length > 16)) return null;
+  const origin = hosted ? entry.origin : 'https://htmler.faros.ai';
+  const path = [origin, 'wrap', card.year, card.code || 'all', ...counts].join('/');
+  const query = card.title ? '?' + new URLSearchParams({title: card.title}) : '';
+  return { address, link: path + query, image: path + '.png' + query };
+}
 
-    function renderShare() {
-      const card = renderShareCard(document, location.hash, pageType);
-      const link = shareLink(card);
-      // Give browser sharing the same URL without reloading or adding a Back entry.
-      if (!pageType) {
-        const address = link || entry.href + location.hash;
-        document.title = link ? card.typeName + ' (' + card.code + ') · AI Year in Review' : entryTitle;
-        if (address !== location.href) {
-          try {
-            history.replaceState(history.state, '', address);
-          } catch {
-            // Embedded browsers can restrict History. The share actions still use the typed URL.
-          }
-        }
-      }
-      actions.hidden = !link;
-      copy.textContent = 'Copy link';
-      manual.hidden = true;
-      manual.value = '';
-      copy.onclick = null;
-      linkedin.removeAttribute('href');
-      x.removeAttribute('href');
-      if (link) {
-        const original = location.hash;
-        const encoded = encodeURIComponent(link);
-        linkedin.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encoded;
-        x.href = 'https://x.com/intent/tweet?url=' + encoded;
-        copy.onclick = async () => {
-          try {
-            await navigator.clipboard.writeText(link);
-            if (location.hash === original) copy.textContent = 'Link copied';
-          } catch {
-            if (location.hash !== original) return;
-            manual.value = link;
-            manual.hidden = false;
-            manual.focus();
-            manual.select();
-          }
-        };
-      }
-      const guide = document.querySelector('#meet-types');
-      guide.open = false;
-      guide.hidden = !card?.code;
-      const list = document.querySelector('#type-directory');
-      list.textContent = '';
-      if (card?.code) list.append(typeDirectory(card.code));
+async function cardPng(url) {
+  const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!response.ok || response.headers.get('content-type')?.split(';')[0] !== 'image/png') {
+    throw new Error('Image unavailable');
+  }
+  return response.blob();
+}
+
+function setActions(target) {
+  const current = ++revision;
+  actions.hidden = !target;
+  copy.textContent = 'Copy link';
+  imageCopy.textContent = 'Copy card';
+  statusText.hidden = true;
+  statusText.textContent = '';
+  manual.hidden = true;
+  manual.value = '';
+  copy.onclick = imageCopy.onclick = save.onclick = null;
+  linkedin.removeAttribute('href');
+  x.removeAttribute('href');
+  if (!target) return;
+  const {link, image} = target;
+  const encoded = encodeURIComponent(link);
+  linkedin.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encoded;
+  x.href = 'https://x.com/intent/tweet?url=' + encoded;
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      if (current === revision) copy.textContent = 'Link copied';
+    } catch {
+      if (current !== revision) return;
+      manual.value = link;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
     }
-    renderShare();
-    addEventListener('hashchange', renderShare);
+  };
+  imageCopy.hidden = save.hidden = !image;
+  if (!image) return;
+  imageCopy.onclick = async () => {
+    statusText.hidden = true;
+    try {
+      if (!navigator.clipboard?.write || !window.ClipboardItem) throw new Error('Clipboard unavailable');
+      // Start the clipboard write during the click, even while the PNG is being rendered.
+      const item = new ClipboardItem({'image/png': cardPng(image)});
+      await navigator.clipboard.write([item]);
+      if (current === revision) imageCopy.textContent = 'Card copied';
+    } catch {
+      if (current !== revision) return;
+      statusText.textContent = 'Couldn’t copy the image. Use Save PNG to attach it instead.';
+      statusText.hidden = false;
+    }
+  };
+  save.onclick = async () => {
+    statusText.hidden = true;
+    try {
+      const data = await cardPng(image);
+      if (current !== revision) return;
+      const anchor = document.createElement('a');
+      anchor.href = URL.createObjectURL(data);
+      anchor.download = 'ai-year-in-review.png';
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
+    } catch {
+      if (current !== revision) return;
+      statusText.textContent = 'Couldn’t load the card. Please try again.';
+      statusText.hidden = false;
+    }
+  };
+}
+
+function renderShare() {
+  const hash = hosted ? '#' + hosted : location.hash;
+  const card = renderShareCard(document, hash, pageType);
+  const target = destinations(card, hash);
+  if (!pageType && !hosted) {
+    const address = target && card.code ? target.address : entry.href + location.hash;
+    document.title = card?.code ? card.typeName + ' (' + card.code + ') · AI Year in Review' : entryTitle;
+    if (address !== location.href) {
+      try {
+        history.replaceState(history.state, '', address);
+      } catch {
+        // Some WebViews restrict History. Explicit sharing still works.
+      }
+    }
+  }
+  setActions(target);
+  const guide = document.querySelector('#meet-types');
+  guide.open = false;
+  guide.hidden = !card?.code;
+  const list = document.querySelector('#type-directory');
+  list.textContent = '';
+  if (card?.code) list.append(typeDirectory(card.code));
+}
+
+renderShare();
+if (!hosted) addEventListener('hashchange', renderShare);
+
   </script>
 </body>
 </html>
