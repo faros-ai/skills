@@ -14,12 +14,12 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="The Director (PIRB) · AI Year in Review. Parallel · Iterative · Returning · Burst. Four keyboard keys spell PIRB.">
+  <meta property="og:image:alt" content="The Director (PIRB) · AI Year in Review. Parallel · Iterative · Returning · Bursty. Four keyboard keys spell PIRB.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Director (PIRB) · AI Year in Review">
   <meta name="twitter:description" content="You work in intense stretches, moving between new threads and old ones for another take, then another.">
   <meta name="twitter:image" content="https://faros-ai.github.io/skills/share-PIRB.png">
-  <meta name="twitter:image:alt" content="The Director (PIRB) · AI Year in Review. Parallel · Iterative · Returning · Burst. Four keyboard keys spell PIRB.">
+  <meta name="twitter:image:alt" content="The Director (PIRB) · AI Year in Review. Parallel · Iterative · Returning · Bursty. Four keyboard keys spell PIRB.">
   <!--
 Copyright (c) 2023 Vercel, in collaboration with basement.studio
 
@@ -359,7 +359,7 @@ const aiTypes = {
     "F": "Focused", "P": "Parallel",
     "D": "Direct", "I": "Iterative",
     "C": "Contained", "R": "Returning",
-    "S": "Steady", "B": "Burst"
+    "S": "Steady", "B": "Bursty"
   },
   "types": {
     "FDCS": {
@@ -457,7 +457,7 @@ function typeRules() {
     'Parallel if you started two or more chats on at least half the days you opened new chats. Otherwise, Focused.',
     'Iterative if at least half your chats had four or more prompts. Otherwise, Direct.',
     'Returning if at least one in five chats spanned multiple days. Otherwise, Contained.',
-    'Burst if your busiest fifth of active days, rounded up, held at least half your prompts. Otherwise, Steady.',
+    'Bursty if your busiest fifth of active days, rounded up, held at least half your prompts. Otherwise, Steady.',
   ]) list.append(typeElement('li', line));
   rules.append(list, typeElement('p', 'It takes 10 chats started across at least 5 days to get a code. Your type describes the history in this wrap and can change next year.'));
   return rules;
