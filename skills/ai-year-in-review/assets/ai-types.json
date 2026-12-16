@@ -3,7 +3,7 @@
     "F": "Focused", "P": "Parallel",
     "D": "Direct", "I": "Iterative",
     "C": "Contained", "R": "Returning",
-    "S": "Steady", "B": "Burst"
+    "S": "Steady", "B": "Bursty"
   },
   "types": {
     "FDCS": {
