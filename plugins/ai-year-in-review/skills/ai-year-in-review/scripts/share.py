@@ -70,7 +70,7 @@ def share_fields(inventory, takeaway):
 def share_page_url(
     install_url: str, year: int, stats: list[int], title: str | None, profile: AIType | None = None
 ) -> str:
-    """Put only the displayed fields in the fragment, which stays in the browser."""
+    """Give crawlers the public type. Keep the year, title and totals in the fragment."""
     site = urlsplit(install_url)
     path = site.path.rstrip('/')
     if path.endswith('.html'):
@@ -78,11 +78,14 @@ def share_page_url(
     fields = {'v': '1', 'year': str(year)}
     if title:
         fields['title'] = title
+    page = 'share.html'
     if profile:
+        # The offline yearbook reads only the fragment, as do existing share pages.
         fields['type'] = profile.code
+        page = f'share-{profile.code}.html'
     # End with a number so chat apps cannot trim punctuation from the title.
     fields.update((key, str(value)) for key, value in zip(STAT_KEYS, stats, strict=True))
-    return urlunsplit((site.scheme, site.netloc, f'{path}/share.html', '', urlencode(fields)))
+    return urlunsplit((site.scheme, site.netloc, f'{path}/{page}', '', urlencode(fields)))
 
 
 def promotion_title(editorial):

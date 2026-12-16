@@ -28,7 +28,7 @@ Your **share card** shows your session, prompt and active day counts, plus your 
 
 | Skill | Version | Plugin ID |
 | --- | --- | --- |
-| [AI Year in Review](plugins/ai-year-in-review) | 1.0.0 | `ai-year-in-review@faros-public` |
+| [AI Year in Review](plugins/ai-year-in-review) | 1.0.1 | `ai-year-in-review@faros-public` |
 
 ## Optional marketplace install
 
