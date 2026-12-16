@@ -249,19 +249,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #meet-types { background: var(--paper); padding: 0 6cqi; }
     #meet-types > summary { cursor: pointer; font-weight: 550; padding: 16px 0; }
     #meet-types[open] { padding-bottom: 24px; }
-    #upgrade { padding: 0 6cqi 20px; background: var(--paper); }
-    #copy-type {
-      color: var(--accent);
+    #upgrade {
+      padding: 0 6cqi 3.6cqi;
+      background: var(--paper);
+      border-inline-start: clamp(6px, 1.6cqi, 17px) solid var(--accent);
+    }
+    #upgrade:not([hidden]) { display: flex; flex-wrap: wrap; gap: clamp(6px, 1cqi, 12px); }
+    #upgrade :is(a, button) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4em;
+      min-height: 44px;
+      padding: 0 clamp(10px, 1.8cqi, 20px);
+      border: 1px solid #211d3640;
+      border-radius: 8px;
+      color: var(--ink);
+      background: transparent;
       font: inherit;
+      font-size: clamp(14px, 1.8cqi, 18px);
       font-weight: 600;
-      background: none;
-      border: 0;
-      padding: 10px 0;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration: none;
       cursor: pointer;
     }
-    #manual-link { width: 100%; padding: 8px; font: inherit; }
+    #upgrade #copy-type { color: white; background: var(--accent); border-color: transparent; }
+    #upgrade #copy-type:hover { background: #982632; }
+    #upgrade a:hover { border-color: currentColor; }
+    #upgrade svg { width: 1.15em; height: 1.15em; }
+    #manual-link { width: 100%; min-width: 0; padding: 8px; font: inherit; }
     .make-wrap {
       display: flex;
       align-items: center;
@@ -285,20 +300,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .share-card header, h1, dt, dd, .make-wrap { animation: settle .32s ease-out both; }
       h1 { animation-delay: .04s; }
       dt, dd { animation-delay: .09s; }
-      #upgrade { padding: 0 6cqi 20px; background: var(--paper); }
-    #copy-type {
-      color: var(--accent);
-      font: inherit;
-      font-weight: 600;
-      background: none;
-      border: 0;
-      padding: 10px 0;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-    #manual-link { width: 100%; padding: 8px; font: inherit; }
-    .make-wrap { animation-delay: .13s; }
+      .make-wrap { animation-delay: .13s; }
       .make-wrap span { transition: transform .2s ease-out; }
       .make-wrap:hover span { transform: translateX(5px); }
     }
@@ -328,8 +330,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </div>
 
-    <div id="upgrade" hidden>
+    <div id="upgrade" role="group" aria-label="Share" hidden>
       <button type="button" id="copy-type" aria-live="polite">Copy link</button>
+      <a id="share-linkedin" aria-label="Share on LinkedIn" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 8v9h3v-9Zm1.5-5.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 1 0 0-3.4ZM10 10v9h3v-4.8c0-2.6 3.3-2.8 3.3 0V19h3v-5.4c0-4.9-4.8-4.7-6.4-2.5V10Z"/></svg>
+        LinkedIn
+      </a>
+      <a id="share-x" aria-label="Share on X" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h6.1L13 8.6 18.8 2h2.1L14 9.9 22.5 22h-6.2l-5.5-7.6L4.1 22H2l7.8-8.9L2 2Zm3 1.6 12.1 16.8h2.4L7.3 3.6Z" fill-rule="evenodd"/></svg>
+        Post
+      </a>
       <input id="manual-link" aria-label="Share link" readonly hidden>
     </div>
     <a class="make-wrap" href="./index.html#install">Make my own wrap <span aria-hidden="true">→</span></a>
@@ -512,24 +522,52 @@ function renderShareCard(root, fragment, pageType = '') {
 }
 
     const pageType = '';
-    const upgrade = document.querySelector('#upgrade');
+    const entry = new URL(location.href);
+    entry.hash = '';
+    const entryTitle = document.title;
+    const actions = document.querySelector('#upgrade');
     const copy = document.querySelector('#copy-type');
+    const linkedin = document.querySelector('#share-linkedin');
+    const x = document.querySelector('#share-x');
     const manual = document.querySelector('#manual-link');
+
+    function shareLink(card) {
+      if (!card?.code || !card.year || !['http:', 'https:'].includes(entry.protocol)) return '';
+      const fields = new URLSearchParams(location.hash.slice(1));
+      const visible = new URLSearchParams();
+      for (const key of ['v', 'year', 'title', 'type', 'sessions', 'prompts', 'days']) {
+        if (fields.has(key)) visible.set(key, fields.get(key));
+      }
+      return new URL('share-' + card.code + '.html#' + visible, entry).href;
+    }
+
     function renderShare() {
       const card = renderShareCard(document, location.hash, pageType);
-      upgrade.hidden = !!pageType || !card?.code;
+      const link = shareLink(card);
+      // Give browser sharing the same URL without reloading or adding a Back entry.
+      if (!pageType) {
+        const address = link || entry.href + location.hash;
+        document.title = link ? card.typeName + ' (' + card.code + ') · AI Year in Review' : entryTitle;
+        if (address !== location.href) {
+          try {
+            history.replaceState(history.state, '', address);
+          } catch {
+            // Embedded browsers can restrict History. The share actions still use the typed URL.
+          }
+        }
+      }
+      actions.hidden = !link;
       copy.textContent = 'Copy link';
       manual.hidden = true;
       manual.value = '';
       copy.onclick = null;
-      if (!upgrade.hidden) {
+      linkedin.removeAttribute('href');
+      x.removeAttribute('href');
+      if (link) {
         const original = location.hash;
-        const fields = new URLSearchParams(original.slice(1));
-        const visible = new URLSearchParams();
-        for (const key of ['v', 'year', 'title', 'type', 'sessions', 'prompts', 'days']) {
-          if (fields.has(key)) visible.set(key, fields.get(key));
-        }
-        const link = new URL('share-' + card.code + '.html#' + visible, location.href).href;
+        const encoded = encodeURIComponent(link);
+        linkedin.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encoded;
+        x.href = 'https://x.com/intent/tweet?url=' + encoded;
         copy.onclick = async () => {
           try {
             await navigator.clipboard.writeText(link);
